@@ -1,0 +1,101 @@
+{
+  "name": "shatter_particle_orange",
+  "description": "Trail shatter shards (orange). 6 shapes x 2 slices. Spin randomly; forward is irrelevant.",
+  "frameWidth": 8,
+  "frameHeight": 8,
+  "slices": 2,
+  "sliceOrder": "bottom-to-top (index 0 = lowest layer)",
+  "pivot": {
+    "x": 4.0,
+    "y": 4.0,
+    "note": "pixel-edge coordinates; exact image center"
+  },
+  "forward": "n/a (random spin)",
+  "forwardAngleRad": null,
+  "recommendedSliceSpacingPx": 1,
+  "glowColors": [
+    "#1446c8",
+    "#1ec8ff",
+    "#28dcff",
+    "#5ac8d2",
+    "#961414",
+    "#aafaff",
+    "#be6400",
+    "#c8c8c8",
+    "#dcffff",
+    "#ff6e14",
+    "#ff8214",
+    "#ffbe24",
+    "#ffdc78",
+    "#fff0aa",
+    "#fff5aa",
+    "#ffffff",
+    "#ffffff"
+  ],
+  "sheet": "shatter_particle_orange.png",
+  "layout": "grid (columns = slices, rows = variants)",
+  "sheetWidth": 16,
+  "sheetHeight": 48,
+  "variants": [
+    {
+      "variant": "tri",
+      "row": 0,
+      "y": 0,
+      "slices": 2,
+      "sliceFiles": [
+        "shatter_particle_orange/shatter_particle_orange_tri_00.png",
+        "shatter_particle_orange/shatter_particle_orange_tri_01.png"
+      ]
+    },
+    {
+      "variant": "diamond",
+      "row": 1,
+      "y": 8,
+      "slices": 2,
+      "sliceFiles": [
+        "shatter_particle_orange/shatter_particle_orange_diamond_00.png",
+        "shatter_particle_orange/shatter_particle_orange_diamond_01.png"
+      ]
+    },
+    {
+      "variant": "sliver",
+      "row": 2,
+      "y": 16,
+      "slices": 2,
+      "sliceFiles": [
+        "shatter_particle_orange/shatter_particle_orange_sliver_00.png",
+        "shatter_particle_orange/shatter_particle_orange_sliver_01.png"
+      ]
+    },
+    {
+      "variant": "wedge",
+      "row": 3,
+      "y": 24,
+      "slices": 2,
+      "sliceFiles": [
+        "shatter_particle_orange/shatter_particle_orange_wedge_00.png",
+        "shatter_particle_orange/shatter_particle_orange_wedge_01.png"
+      ]
+    },
+    {
+      "variant": "chip",
+      "row": 4,
+      "y": 32,
+      "slices": 2,
+      "sliceFiles": [
+        "shatter_particle_orange/shatter_particle_orange_chip_00.png",
+        "shatter_particle_orange/shatter_particle_orange_chip_01.png"
+      ]
+    },
+    {
+      "variant": "spark",
+      "row": 5,
+      "y": 40,
+      "slices": 2,
+      "sliceFiles": [
+        "shatter_particle_orange/shatter_particle_orange_spark_00.png",
+        "shatter_particle_orange/shatter_particle_orange_spark_01.png"
+      ]
+    }
+  ]
+}

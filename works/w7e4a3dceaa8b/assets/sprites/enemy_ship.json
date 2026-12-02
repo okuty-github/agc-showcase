@@ -1,0 +1,151 @@
+{
+  "name": "enemy_ship",
+  "description": "Enemy fighter (orange/crimson). Twin boom, forward-swept blades, mono-eye pod.",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "slices": 14,
+  "sliceOrder": "bottom-to-top (index 0 = lowest layer)",
+  "pivot": {
+    "x": 16.0,
+    "y": 16.0,
+    "note": "pixel-edge coordinates; exact image center"
+  },
+  "forward": "+X",
+  "forwardAngleRad": 0,
+  "forwardNote": "the nose points right (+X) at rotation 0",
+  "recommendedSliceSpacingPx": 1,
+  "glowColors": [
+    "#00ecff",
+    "#1e78ff",
+    "#2832c8",
+    "#3ce6ff",
+    "#96ffff",
+    "#c8faff",
+    "#e8ffff",
+    "#f0ffff",
+    "#ff5a28",
+    "#ffa400",
+    "#fff05a",
+    "#ffffc8"
+  ],
+  "sheet": "enemy_ship.png",
+  "layout": "horizontal",
+  "sheetWidth": 448,
+  "sheetHeight": 32,
+  "frames": [
+    {
+      "slice": 0,
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "slice": 1,
+      "x": 32,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "slice": 2,
+      "x": 64,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "slice": 3,
+      "x": 96,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "slice": 4,
+      "x": 128,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "slice": 5,
+      "x": 160,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "slice": 6,
+      "x": 192,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "slice": 7,
+      "x": 224,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "slice": 8,
+      "x": 256,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "slice": 9,
+      "x": 288,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "slice": 10,
+      "x": 320,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "slice": 11,
+      "x": 352,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "slice": 12,
+      "x": 384,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "slice": 13,
+      "x": 416,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    }
+  ],
+  "sliceFiles": [
+    "enemy_ship/enemy_ship_00.png",
+    "enemy_ship/enemy_ship_01.png",
+    "enemy_ship/enemy_ship_02.png",
+    "enemy_ship/enemy_ship_03.png",
+    "enemy_ship/enemy_ship_04.png",
+    "enemy_ship/enemy_ship_05.png",
+    "enemy_ship/enemy_ship_06.png",
+    "enemy_ship/enemy_ship_07.png",
+    "enemy_ship/enemy_ship_08.png",
+    "enemy_ship/enemy_ship_09.png",
+    "enemy_ship/enemy_ship_10.png",
+    "enemy_ship/enemy_ship_11.png",
+    "enemy_ship/enemy_ship_12.png",
+    "enemy_ship/enemy_ship_13.png"
+  ]
+}

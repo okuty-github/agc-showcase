@@ -1,0 +1,76 @@
+{
+  "name": "bullet_lv2",
+  "description": "Player POWER LV2 piercing bolt (gold, thicker).",
+  "frameWidth": 16,
+  "frameHeight": 16,
+  "slices": 4,
+  "sliceOrder": "bottom-to-top (index 0 = lowest layer)",
+  "pivot": {
+    "x": 8.0,
+    "y": 8.0,
+    "note": "pixel-edge coordinates; exact image center"
+  },
+  "forward": "+X",
+  "forwardAngleRad": 0,
+  "recommendedSliceSpacingPx": 1,
+  "glowColors": [
+    "#1446c8",
+    "#1ec8ff",
+    "#28dcff",
+    "#5ac8d2",
+    "#961414",
+    "#aafaff",
+    "#be6400",
+    "#c8c8c8",
+    "#dcffff",
+    "#ff6e14",
+    "#ff8214",
+    "#ffbe24",
+    "#ffdc78",
+    "#fff0aa",
+    "#fff5aa",
+    "#ffffff",
+    "#ffffff"
+  ],
+  "blend": "additive recommended",
+  "sheet": "bullet_lv2.png",
+  "layout": "horizontal",
+  "sheetWidth": 64,
+  "sheetHeight": 16,
+  "frames": [
+    {
+      "slice": 0,
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "slice": 1,
+      "x": 16,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "slice": 2,
+      "x": 32,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "slice": 3,
+      "x": 48,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    }
+  ],
+  "sliceFiles": [
+    "bullet_lv2/bullet_lv2_00.png",
+    "bullet_lv2/bullet_lv2_01.png",
+    "bullet_lv2/bullet_lv2_02.png",
+    "bullet_lv2/bullet_lv2_03.png"
+  ]
+}

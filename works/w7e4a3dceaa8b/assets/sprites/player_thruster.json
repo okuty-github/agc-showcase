@@ -1,0 +1,113 @@
+{
+  "name": "player_thruster",
+  "description": "Thruster flame overlay. Draw slice i together with player_ship slice i (same canvas, pivot and forward). Rows are animation frames.",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "slices": 5,
+  "sliceOrder": "bottom-to-top (index 0 = lowest layer)",
+  "pivot": {
+    "x": 16.0,
+    "y": 16.0,
+    "note": "pixel-edge coordinates; exact image center"
+  },
+  "forward": "+X",
+  "forwardAngleRad": 0,
+  "forwardNote": "the nose points right (+X) at rotation 0",
+  "recommendedSliceSpacingPx": 1,
+  "glowColors": [
+    "#00ecff",
+    "#1e78ff",
+    "#2832c8",
+    "#3ce6ff",
+    "#96ffff",
+    "#c8faff",
+    "#e8ffff",
+    "#f0ffff",
+    "#ff5a28",
+    "#ffa400",
+    "#fff05a",
+    "#ffffc8"
+  ],
+  "sheet": "player_thruster.png",
+  "layout": "grid (columns = slices, rows = animation frames)",
+  "sheetWidth": 160,
+  "sheetHeight": 160,
+  "alignsWith": "player_ship",
+  "sliceOffset": 0,
+  "blend": "additive recommended",
+  "animations": {
+    "idle": [
+      "idle"
+    ],
+    "normal": [
+      "normal_a",
+      "normal_b"
+    ],
+    "boost": [
+      "boost_a",
+      "boost_b"
+    ]
+  },
+  "frames": [
+    {
+      "frame": "idle",
+      "row": 0,
+      "y": 0,
+      "sliceFiles": [
+        "player_thruster/player_thruster_idle_00.png",
+        "player_thruster/player_thruster_idle_01.png",
+        "player_thruster/player_thruster_idle_02.png",
+        "player_thruster/player_thruster_idle_03.png",
+        "player_thruster/player_thruster_idle_04.png"
+      ]
+    },
+    {
+      "frame": "normal_a",
+      "row": 1,
+      "y": 32,
+      "sliceFiles": [
+        "player_thruster/player_thruster_normal_a_00.png",
+        "player_thruster/player_thruster_normal_a_01.png",
+        "player_thruster/player_thruster_normal_a_02.png",
+        "player_thruster/player_thruster_normal_a_03.png",
+        "player_thruster/player_thruster_normal_a_04.png"
+      ]
+    },
+    {
+      "frame": "normal_b",
+      "row": 2,
+      "y": 64,
+      "sliceFiles": [
+        "player_thruster/player_thruster_normal_b_00.png",
+        "player_thruster/player_thruster_normal_b_01.png",
+        "player_thruster/player_thruster_normal_b_02.png",
+        "player_thruster/player_thruster_normal_b_03.png",
+        "player_thruster/player_thruster_normal_b_04.png"
+      ]
+    },
+    {
+      "frame": "boost_a",
+      "row": 3,
+      "y": 96,
+      "sliceFiles": [
+        "player_thruster/player_thruster_boost_a_00.png",
+        "player_thruster/player_thruster_boost_a_01.png",
+        "player_thruster/player_thruster_boost_a_02.png",
+        "player_thruster/player_thruster_boost_a_03.png",
+        "player_thruster/player_thruster_boost_a_04.png"
+      ]
+    },
+    {
+      "frame": "boost_b",
+      "row": 4,
+      "y": 128,
+      "sliceFiles": [
+        "player_thruster/player_thruster_boost_b_00.png",
+        "player_thruster/player_thruster_boost_b_01.png",
+        "player_thruster/player_thruster_boost_b_02.png",
+        "player_thruster/player_thruster_boost_b_03.png",
+        "player_thruster/player_thruster_boost_b_04.png"
+      ]
+    }
+  ]
+}

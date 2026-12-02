@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>下町縁日 射的処 - お祭りの的あて 3D</title>
+    <script type="module" crossorigin src="./assets/index-x3KCdqXg.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-FcMemC11.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Festival HUD Overlay -->
+      <div id="hud-overlay">
+        <!-- Top Stats Banner & Stage Navigation -->
+        <div class="hud-top">
+          <div class="hud-left-group">
+            <div class="hud-title-banner">
+              <span class="lantern-icon">🏮</span>
+              <div class="title-texts">
+                <span class="main-title">下町縁日 射的処</span>
+                <span class="sub-title">4人対戦の陣 - 的あてシミュレーター</span>
+              </div>
+              <span class="lantern-icon">🏮</span>
+            </div>
+
+            <!-- Stage Selector, Progress & 10s Timer -->
+            <div class="hud-stage-bar">
+              <div class="stage-info-pill">
+                <span class="stage-badge" id="hud-stage-badge">STAGE 1</span>
+                <span class="stage-title" id="hud-stage-title">第一幕：標準屋台</span>
+                <div class="stage-timer-pill">
+                  <span class="timer-icon">⏱️</span>
+                  <span class="timer-countdown" id="stage-timer-val">10.0秒</span>
+                  <div class="timer-mini-track">
+                    <div class="timer-mini-fill" id="stage-timer-bar"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="stage-nav-buttons">
+                <button class="stage-btn active" data-stage="1" id="btn-stage-1">1: 標準</button>
+                <button class="stage-btn" data-stage="2" id="btn-stage-2">2: 観覧車</button>
+                <button class="stage-btn" data-stage="3" id="btn-stage-3">3: 奥行き</button>
+                <button class="stage-btn" data-stage="4" id="btn-stage-4">4: 妨害</button>
+                <button class="stage-btn guide-btn" id="btn-open-hud-guide" title="操作・接続ガイドを開く">📖 ガイド</button>
+                <button class="stage-btn settings-btn" id="btn-open-settings" title="人数・NPC難易度設定を開く">⚙️ 設定</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Player Multiplayer Scoreboard -->
+          <div class="hud-multi-scoreboard" id="hud-multi-scoreboard">
+            <!-- P1 Card -->
+            <div class="player-score-card p1 active-card" id="card-p1">
+              <div class="player-card-header">
+                <span class="player-rank" id="rank-badge-p1">👑1位</span>
+                <span class="player-tag p1-tag" id="label-p1">1P (あなた)</span>
+              </div>
+              <div class="player-card-score">
+                <span class="score-points" id="score-p1">0</span><span class="score-unit">点</span>
+              </div>
+              <div class="player-card-meta">
+                <span class="meta-item">命: <b id="hits-p1">0</b></span>
+                <span class="meta-item">残: <b id="ammo-p1">5/5</b></span>
+              </div>
+            </div>
+
+            <!-- P2 Card -->
+            <div class="player-score-card p2" id="card-p2">
+              <div class="player-card-header">
+                <span class="player-rank" id="rank-badge-p2">2位</span>
+                <span class="player-tag p2-tag" id="label-p2">2P [CPU]</span>
+              </div>
+              <div class="player-card-score">
+                <span class="score-points" id="score-p2">0</span><span class="score-unit">点</span>
+              </div>
+              <div class="player-card-meta">
+                <span class="meta-item">命: <b id="hits-p2">0</b></span>
+                <span class="meta-item">残: <b id="ammo-p2">5/5</b></span>
+              </div>
+            </div>
+
+            <!-- P3 Card -->
+            <div class="player-score-card p3" id="card-p3">
+              <div class="player-card-header">
+                <span class="player-rank" id="rank-badge-p3">3位</span>
+                <span class="player-tag p3-tag" id="label-p3">3P [CPU]</span>
+              </div>
+              <div class="player-card-score">
+                <span class="score-points" id="score-p3">0</span><span class="score-unit">点</span>
+              </div>
+              <div class="player-card-meta">
+                <span class="meta-item">命: <b id="hits-p3">0</b></span>
+                <span class="meta-item">残: <b id="ammo-p3">5/5</b></span>
+              </div>
+            </div>
+
+            <!-- P4 Card -->
+            <div class="player-score-card p4" id="card-p4">
+              <div class="player-card-header">
+                <span class="player-rank" id="rank-badge-p4">4位</span>
+                <span class="player-tag p4-tag" id="label-p4">4P [CPU]</span>
+              </div>
+              <div class="player-card-score">
+                <span class="score-points" id="score-p4">0</span><span class="score-unit">点</span>
+              </div>
+              <div class="player-card-meta">
+                <span class="meta-item">命: <b id="hits-p4">0</b></span>
+                <span class="meta-item">残: <b id="ammo-p4">5/5</b></span>
+              </div>
+            </div>
+
+            <!-- Backward compatibility elements for existing tests -->
+            <div style="display:none;">
+              <span id="hud-score">0</span>
+              <span id="hud-hits">0</span>
+              <span id="hud-shots">0</span>
+              <span id="hud-accuracy">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shopkeeper Dialog & Reload Gauge Panel -->
+        <div id="shopkeeper-panel">
+          <div class="shopkeeper-avatar">🏮</div>
+          <div class="shopkeeper-bubble">
+            <div class="speaker-name" id="shopkeeper-speaker">店主のおじさん</div>
+            <div class="speech-content" id="shopkeeper-speech">「へいらっしゃい！ 狙いを定めて撃ち抜きな！」</div>
+            <div id="reload-bar-container" class="reload-hidden">
+              <div class="reload-bar-track">
+                <div class="reload-bar-fill" id="reload-progress-fill"></div>
+              </div>
+              <div class="reload-status-text" id="reload-progress-text">店主がコルク玉を補充中...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Status -->
+        <div class="hud-bottom">
+          <!-- Cork Ammo Counter (P1 Focus) -->
+          <div class="ammo-panel">
+            <div class="ammo-header">
+              <span class="ammo-title">1P コルク残弾 (AMMO)</span>
+              <span class="ammo-numbers" id="ammo-count">5 / 5</span>
+            </div>
+            <div class="ammo-bullets" id="ammo-bullets">
+              <div class="bullet-icon active"></div>
+              <div class="bullet-icon active"></div>
+              <div class="bullet-icon active"></div>
+              <div class="bullet-icon active"></div>
+              <div class="bullet-icon active"></div>
+            </div>
+            <div class="ammo-reload-hint" id="reload-hint">[R] 店主に弾を頼む</div>
+          </div>
+
+          <!-- Controls Help -->
+          <div class="controls-guide">
+            <div class="controls-item"><span class="key-tag p1-tag">1P</span> マウス/左クリック/R (またはPad 1)</div>
+            <div class="controls-item"><span class="key-tag p2-tag">2P</span> WASD/F/E (またはPad 2)</div>
+            <div class="controls-item"><span class="key-tag p3-tag">3P</span> IJKL/H/U (またはPad 3)</div>
+            <div class="controls-item"><span class="key-tag p4-tag">4P</span> 矢印/Enter/Shift (またはPad 4)</div>
+            <div class="controls-item"><span class="key-tag">M</span> BGM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage Curtain Transition Banner (後ろ側の的エリアの上に浮かぶ幕間バナー) -->
+      <div id="curtain-overlay">
+        <div class="curtain-center-banner">
+          <div class="curtain-title" id="curtain-stage-banner">【幕間】店主が次の舞台を準備中...</div>
+          <div class="curtain-sub">🏮 トントン... カタカタ... 景品を並べ替え中 🏮</div>
+        </div>
+      </div>
+
+      <!-- Crosshair Reticles for 4 Players / NPCs (全員のレティクル常時表示) -->
+      <div id="crosshairs-container">
+        <!-- 1P Reticle -->
+        <div class="crosshair-reticle p1-reticle" id="crosshair-p1">
+          <div class="crosshair-outer"></div>
+          <div class="crosshair-center"></div>
+          <div class="crosshair-line top"></div>
+          <div class="crosshair-line bottom"></div>
+          <div class="crosshair-line left"></div>
+          <div class="crosshair-line right"></div>
+          <div class="reticle-label p1-label" id="reticle-label-p1">1P</div>
+          <div class="target-hover-info" id="hover-p1"></div>
+        </div>
+
+        <!-- 2P Reticle -->
+        <div class="crosshair-reticle p2-reticle" id="crosshair-p2">
+          <div class="crosshair-outer"></div>
+          <div class="crosshair-center"></div>
+          <div class="crosshair-line top"></div>
+          <div class="crosshair-line bottom"></div>
+          <div class="crosshair-line left"></div>
+          <div class="crosshair-line right"></div>
+          <div class="reticle-label p2-label" id="reticle-label-p2">2P [CPU]</div>
+          <div class="target-hover-info" id="hover-p2"></div>
+        </div>
+
+        <!-- 3P Reticle -->
+        <div class="crosshair-reticle p3-reticle" id="crosshair-p3">
+          <div class="crosshair-outer"></div>
+          <div class="crosshair-center"></div>
+          <div class="crosshair-line top"></div>
+          <div class="crosshair-line bottom"></div>
+          <div class="crosshair-line left"></div>
+          <div class="crosshair-line right"></div>
+          <div class="reticle-label p3-label" id="reticle-label-p3">3P [CPU]</div>
+          <div class="target-hover-info" id="hover-p3"></div>
+        </div>
+
+        <!-- 4P Reticle -->
+        <div class="crosshair-reticle p4-reticle" id="crosshair-p4">
+          <div class="crosshair-outer"></div>
+          <div class="crosshair-center"></div>
+          <div class="crosshair-line top"></div>
+          <div class="crosshair-line bottom"></div>
+          <div class="crosshair-line left"></div>
+          <div class="crosshair-line right"></div>
+          <div class="reticle-label p4-label" id="reticle-label-p4">4P [CPU]</div>
+          <div class="target-hover-info" id="hover-p4"></div>
+        </div>
+      </div>
+
+      <!-- Backward compatibility element for old crosshair queries -->
+      <div id="crosshair" style="display:none;"><div id="target-hover-info"></div></div>
+
+      <!-- ============================================================
+           Start Screen Modal (スタート画面：人数・NPC難易度選択 A案)
+           ============================================================ -->
+      <div id="start-modal" class="modal-backdrop">
+        <div class="modal-dialog festival-box">
+          <div class="modal-header">
+            <span class="modal-lantern">🏮</span>
+            <div class="modal-title-wrap">
+              <h1 class="modal-main-title">下町縁日 射的処</h1>
+              <div class="modal-sub-title">【天下分け目！ 四人対戦の陣】</div>
+            </div>
+            <span class="modal-lantern">🏮</span>
+          </div>
+
+          <div class="modal-body">
+            <!-- 1. Player Count Selection -->
+            <div class="setting-section">
+              <div class="setting-title">
+                <span class="step-num">①</span> プレイ人数を選択してください
+              </div>
+              <div class="choice-group" id="player-count-choices">
+                <button type="button" class="choice-btn active" data-players="1" id="btn-player-1">
+                  <span class="choice-badge">1人</span>
+                  <span class="choice-sub">1P vs CPU×3</span>
+                </button>
+                <button type="button" class="choice-btn" data-players="2" id="btn-player-2">
+                  <span class="choice-badge">2人</span>
+                  <span class="choice-sub">2人対戦 (+CPU×2)</span>
+                </button>
+                <button type="button" class="choice-btn" data-players="3" id="btn-player-3">
+                  <span class="choice-badge">3人</span>
+                  <span class="choice-sub">3人対戦 (+CPU×1)</span>
+                </button>
+                <button type="button" class="choice-btn" data-players="4" id="btn-player-4">
+                  <span class="choice-badge">4人</span>
+                  <span class="choice-sub">4人全員対戦</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. NPC Difficulty Selection (1人プレイ時のみ選択可能！) -->
+            <div class="setting-section" id="npc-difficulty-section">
+              <div class="setting-title">
+                <span class="step-num">②</span> NPCの難易度を選択（1人プレイ時のみ）
+              </div>
+              <div class="choice-group diff-grid" id="difficulty-choices">
+                <button type="button" class="choice-btn diff-btn" data-diff="easy" id="btn-diff-easy">
+                  <span class="diff-tag easy-tag">かんたん</span>
+                  <span class="choice-sub">のんびり狙う</span>
+                </button>
+                <button type="button" class="choice-btn diff-btn active" data-diff="normal" id="btn-diff-normal">
+                  <span class="diff-tag normal-tag">ふつう</span>
+                  <span class="choice-sub">屋台の腕利き</span>
+                </button>
+                <button type="button" class="choice-btn diff-btn" data-diff="hard" id="btn-diff-hard">
+                  <span class="diff-tag hard-tag">むずかしい</span>
+                  <span class="choice-sub">特賞スナイパー</span>
+                </button>
+                <button type="button" class="choice-btn diff-btn" data-diff="oni" id="btn-diff-oni">
+                  <span class="diff-tag oni-tag">おに</span>
+                  <span class="choice-sub">神速の達人</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Multiplayer Device Connection & Controls Guide -->
+            <div class="setting-section device-guide-section">
+              <div class="setting-title-row">
+                <div class="setting-title">
+                  <span class="step-num">③</span> 複数人プレイ 接続＆操作ガイド
+                </div>
+                <button type="button" class="btn-guide-detail" id="btn-open-guide-modal" title="別ウィンドウで詳しい解説を見る">
+                  📖 詳しい解説を開く
+                </button>
+              </div>
+
+              <!-- Live Gamepad Connection Status Bar -->
+              <div class="gamepad-status-bar" id="gamepad-status-bar">
+                <div class="gamepad-status-header">
+                  <span class="gp-status-icon">🎮</span>
+                  <span class="gp-status-title">コントローラー認識状況:</span>
+                  <span class="gp-status-count" id="gamepad-connected-count">0台 接続中</span>
+                  <span class="gp-status-tip">※接続後、いずれかのボタンを1回押すとブラウザに認識されます</span>
+                </div>
+                <div class="gamepad-slots-grid">
+                  <div class="gamepad-slot" id="gp-slot-0">
+                    <span class="gp-slot-badge p1-badge">Pad 1 (1P)</span>
+                    <span class="gp-slot-status" id="gp-status-0">未認識</span>
+                  </div>
+                  <div class="gamepad-slot" id="gp-slot-1">
+                    <span class="gp-slot-badge p2-badge">Pad 2 (2P)</span>
+                    <span class="gp-slot-status" id="gp-status-1">未認識</span>
+                  </div>
+                  <div class="gamepad-slot" id="gp-slot-2">
+                    <span class="gp-slot-badge p3-badge">Pad 3 (3P)</span>
+                    <span class="gp-slot-status" id="gp-status-2">未認識</span>
+                  </div>
+                  <div class="gamepad-slot" id="gp-slot-3">
+                    <span class="gp-slot-badge p4-badge">Pad 4 (4P)</span>
+                    <span class="gp-slot-status" id="gp-status-3">未認識</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Controls Comparison Table / Tabs -->
+              <div class="guide-toggle-tabs">
+                <button type="button" class="guide-tab-btn active" data-tab="gamepad" id="tab-btn-gamepad">🎮 コントローラー操作</button>
+                <button type="button" class="guide-tab-btn" data-tab="keyboard" id="tab-btn-keyboard">⌨️ キーボード＆マウス操作</button>
+                <button type="button" class="guide-tab-btn" data-tab="notice" id="tab-btn-notice">⚠️ 接続手順とブラウザ注意点</button>
+              </div>
+
+              <!-- Tab 1: Gamepad Guide Content -->
+              <div class="guide-tab-panel active" id="tab-panel-gamepad">
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead>
+                      <tr>
+                        <th>プレイヤー</th>
+                        <th>対応コントローラー</th>
+                        <th>照準移動</th>
+                        <th>射撃</th>
+                        <th>リロード</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="row-p1">
+                        <td><span class="player-tag p1-tag">1P</span></td>
+                        <td>Pad 1 (最初にボタンを押したPad)</td>
+                        <td>左スティック (L3)</td>
+                        <td><span class="key-tag">A</span> / <span class="key-tag">RT (R2)</span></td>
+                        <td><span class="key-tag">X</span> / <span class="key-tag">LB (L1)</span></td>
+                      </tr>
+                      <tr class="row-p2">
+                        <td><span class="player-tag p2-tag">2P</span></td>
+                        <td>Pad 2 (2番目にボタンを押したPad)</td>
+                        <td>左スティック (L3)</td>
+                        <td><span class="key-tag">A</span> / <span class="key-tag">RT (R2)</span></td>
+                        <td><span class="key-tag">X</span> / <span class="key-tag">LB (L1)</span></td>
+                      </tr>
+                      <tr class="row-p3">
+                        <td><span class="player-tag p3-tag">3P</span></td>
+                        <td>Pad 3 (3番目にボタンを押したPad)</td>
+                        <td>左スティック (L3)</td>
+                        <td><span class="key-tag">A</span> / <span class="key-tag">RT (R2)</span></td>
+                        <td><span class="key-tag">X</span> / <span class="key-tag">LB (L1)</span></td>
+                      </tr>
+                      <tr class="row-p4">
+                        <td><span class="player-tag p4-tag">4P</span></td>
+                        <td>Pad 4 (4番目にボタンを押したPad)</td>
+                        <td>左スティック (L3)</td>
+                        <td><span class="key-tag">A</span> / <span class="key-tag">RT (R2)</span></td>
+                        <td><span class="key-tag">X</span> / <span class="key-tag">LB (L1)</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="guide-inline-tip">
+                  💡 Xbox, PlayStation, Switch Proコン、DirectInput/XInput対応コントローラーを最大4台まで自動認識します。
+                </div>
+              </div>
+
+              <!-- Tab 2: Keyboard & Mouse Guide Content -->
+              <div class="guide-tab-panel" id="tab-panel-keyboard" style="display: none;">
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead>
+                      <tr>
+                        <th>プレイヤー</th>
+                        <th>照準移動</th>
+                        <th>射撃</th>
+                        <th>リロード</th>
+                        <th>備考</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="row-p1">
+                        <td><span class="player-tag p1-tag">1P</span></td>
+                        <td>マウス移動</td>
+                        <td><span class="key-tag">左クリック</span> / <span class="key-tag">Space</span></td>
+                        <td><span class="key-tag">R</span> / 残弾ゲージ</td>
+                        <td>標準操作（マウス＋キーボード）</td>
+                      </tr>
+                      <tr class="row-p2">
+                        <td><span class="player-tag p2-tag">2P</span></td>
+                        <td><span class="key-tag">W</span> <span class="key-tag">A</span> <span class="key-tag">S</span> <span class="key-tag">D</span></td>
+                        <td><span class="key-tag">F</span></td>
+                        <td><span class="key-tag">E</span></td>
+                        <td>キーボード左側操作エリア</td>
+                      </tr>
+                      <tr class="row-p3">
+                        <td><span class="player-tag p3-tag">3P</span></td>
+                        <td><span class="key-tag">I</span> <span class="key-tag">J</span> <span class="key-tag">K</span> <span class="key-tag">L</span></td>
+                        <td><span class="key-tag">H</span></td>
+                        <td><span class="key-tag">U</span></td>
+                        <td>キーボード中央・右側エリア</td>
+                      </tr>
+                      <tr class="row-p4">
+                        <td><span class="player-tag p4-tag">4P</span></td>
+                        <td><span class="key-tag">↑</span> <span class="key-tag">↓</span> <span class="key-tag">←</span> <span class="key-tag">→</span> (矢印)</td>
+                        <td><span class="key-tag">Enter</span> / <span class="key-tag">テンキー0</span></td>
+                        <td><span class="key-tag">右Shift</span> / <span class="key-tag">/</span></td>
+                        <td>キーボード右端・テンキーエリア</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="guide-inline-tip">
+                  💡 1台のキーボードを2〜4人で分け合って同時プレイできます（複数キー同時押しに対応）。
+                </div>
+              </div>
+
+              <!-- Tab 3: Notices & Setup Guide Content -->
+              <div class="guide-tab-panel" id="tab-panel-notice" style="display: none;">
+                <div class="guide-notices-list">
+                  <div class="notice-item">
+                    <span class="notice-badge imp">重要</span>
+                    <span class="notice-text"><b>【ボタン押しで認識】</b> Webブラウザの仕様（Gamepad APIセキュリティ規格）により、USB/Bluetooth接続直後はブラウザに認識されません。<b>コントローラーの任意のボタン（Aボタン等）を1回押して</b>初めて認識されます。</span>
+                  </div>
+                  <div class="notice-item">
+                    <span class="notice-badge info">認識順</span>
+                    <span class="notice-text"><b>【Pad 1〜4の割り当て】</b> ブラウザ側でボタンが押された順に Pad 1 (1P) → Pad 2 (2P) → Pad 3 (3P) → Pad 4 (4P) に割り当てられます。</span>
+                  </div>
+                  <div class="notice-item">
+                    <span class="notice-badge tips">併用</span>
+                    <span class="notice-text"><b>【マウスとコントローラーの併用】</b> 1Pはマウス＋キーボードで操作し、2P〜4Pはコントローラーを接続して遊ぶハイブリッド対戦も可能です！</span>
+                  </div>
+                  <div class="notice-item">
+                    <span class="notice-badge tips">構成</span>
+                    <span class="notice-text"><b>【常時4人対戦】</b> 参加人数（1〜4人）に合わせて不足分は自動でCPU（NPC）が参戦し、常に4本の銃・4つのレティクルで白熱した早撃ち対戦が行われます。</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rule Summary -->
+            <div class="rule-summary-box">
+              <div class="rule-item">⏱️ 各ステージ10秒×全4幕（合計40秒）の制限時間！</div>
+              <div class="rule-item">🎯 常時4人のレティクルが表示！ 的の早撃ち競争！</div>
+              <div class="rule-item">🏆 最終的な合計獲得スコアで優勝者を決定！</div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="start-submit-btn" id="btn-start-game">
+              🏮 いざ尋常に、射的開始！ 🏮
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           Match Result Modal (制限時間終了時の勝敗・スコア発表)
+           ============================================================ -->
+      <div id="match-result-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-dialog festival-box result-box">
+          <div class="modal-header">
+            <span class="modal-lantern">🏆</span>
+            <div class="modal-title-wrap">
+              <h1 class="modal-main-title" id="result-main-title">【結果発表】勝敗決定！</h1>
+              <div class="modal-sub-title">全4幕の射的合戦終了！ 栄光の勝者は誰だ！？</div>
+            </div>
+            <span class="modal-lantern">🏆</span>
+          </div>
+
+          <div class="modal-body">
+            <!-- Winner Highlight Podium -->
+            <div class="winner-champion-banner" id="winner-banner">
+              <div class="champion-crown">👑</div>
+              <div class="champion-name" id="champion-name">1P (あなた)</div>
+              <div class="champion-cheer" id="champion-cheer">「見事な腕前！ お祭りの射的大将だ！」</div>
+            </div>
+
+            <!-- Final 4-Players Ranking Table -->
+            <div class="final-rankings-table" id="final-rankings-table">
+              <!-- Dynamically rendered ranking cards -->
+            </div>
+          </div>
+
+          <div class="modal-footer result-footer-btns">
+            <button type="button" class="result-btn rematch-btn" id="btn-rematch">
+              🏮 もう一度対戦する 🏮
+            </button>
+            <button type="button" class="result-btn config-btn" id="btn-back-to-settings">
+              ⚙️ 人数・難易度を変える
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           Guide Modal (操作・接続詳細ガイド モーダル)
+           ============================================================ -->
+      <div id="guide-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-dialog festival-box guide-modal-box">
+          <div class="modal-header">
+            <span class="modal-lantern">🏮</span>
+            <div class="modal-title-wrap">
+              <h1 class="modal-main-title">複数人プレイ 接続＆操作ガイド</h1>
+              <div class="modal-sub-title">【デバイス接続・ボタン割り当て・ブラウザ仕様マニュアル】</div>
+            </div>
+            <span class="modal-lantern">🏮</span>
+          </div>
+
+          <div class="modal-body guide-modal-body">
+            <!-- Section A: Overview -->
+            <div class="guide-modal-section">
+              <h3 class="guide-sec-title">🎮 1. コントローラー（ゲームパッド）の接続手順</h3>
+              <ol class="guide-steps-list">
+                <li>
+                  <b>コントローラーをPCに接続:</b> USB有線接続またはBluetoothで、PCにコントローラー（最大4台）を接続します（Xbox, PlayStation, Nintendo Switch Proコン, 一般USBコントローラー等に対応）。
+                </li>
+                <li>
+                  <b>【超重要・ブラウザの仕様】いずれかのボタンを1回押す:</b><br />
+                  Webブラウザ（Chrome等）のセキュリティ標準規格により、コントローラーをPCに挿しただけではブラウザは認識しません。<b>コントローラーの任意のボタン（Aボタン等）を1回押す</b>と、ブラウザの Gamepad API が有効化され、ゲーム内に認識されます。
+                </li>
+                <li>
+                  <b>認識順（Pad 1〜Pad 4の割り当て）:</b><br />
+                  ブラウザ側でボタンが押されて認識された順に、自動的に <b>Pad 1 (1P) → Pad 2 (2P) → Pad 3 (3P) → Pad 4 (4P)</b> と割り当てられます。
+                </li>
+              </ol>
+            </div>
+
+            <!-- Section B: Gamepad Button Mapping -->
+            <div class="guide-modal-section">
+              <h3 class="guide-sec-title">🎯 2. コントローラーのボタン割り当て（各Pad共通）</h3>
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead>
+                    <tr>
+                      <th>操作項目</th>
+                      <th>Xbox / 一般コントローラー</th>
+                      <th>PlayStation コントローラー</th>
+                      <th>Nintendo Switch Proコン</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><b>照準（レティクル）移動</b></td>
+                      <td>左スティック (L3)</td>
+                      <td>左スティック (L3)</td>
+                      <td>左スティック (L)</td>
+                    </tr>
+                    <tr>
+                      <td><b>コルク銃発射（射撃）</b></td>
+                      <td><b>A ボタン</b> または <b>RT (右トリガー)</b></td>
+                      <td><b>× ボタン</b> または <b>R2 トリガー</b></td>
+                      <td><b>B ボタン</b> または <b>ZR トリガー</b></td>
+                    </tr>
+                    <tr>
+                      <td><b>リロード（弾補充）</b></td>
+                      <td><b>X ボタン</b> または <b>LB (左バンパー)</b></td>
+                      <td><b>□ ボタン</b> または <b>L1 ボタン</b></td>
+                      <td><b>Y ボタン</b> または <b>L ボタン</b></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Section C: Keyboard & Mouse Mapping -->
+            <div class="guide-modal-section">
+              <h3 class="guide-sec-title">⌨️ 3. キーボード＆マウスでの操作割り当て（1台のPCで複数人）</h3>
+              <p class="guide-p-desc">コントローラーをお持ちでない場合でも、1台のキーボードとマウスで最大4人まで同時に対戦できます。</p>
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead>
+                    <tr>
+                      <th>プレイヤー</th>
+                      <th>照準移動</th>
+                      <th>射撃 (シュート)</th>
+                      <th>リロード (弾込め)</th>
+                      <th>プレイスタイル</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-p1">
+                      <td><span class="player-tag p1-tag">1P (赤)</span></td>
+                      <td><b>マウス移動</b></td>
+                      <td><b>左クリック</b> / <b>Space</b></td>
+                      <td><b>R キー</b> / 残弾UIクリック</td>
+                      <td>マウス＋キーボード操作</td>
+                    </tr>
+                    <tr class="row-p2">
+                      <td><span class="player-tag p2-tag">2P (青)</span></td>
+                      <td><b>W / A / S / D</b></td>
+                      <td><b>F キー</b></td>
+                      <td><b>E キー</b></td>
+                      <td>キーボード左側操作</td>
+                    </tr>
+                    <tr class="row-p3">
+                      <td><span class="player-tag p3-tag">3P (黄)</span></td>
+                      <td><b>I / J / K / L</b></td>
+                      <td><b>H キー</b></td>
+                      <td><b>U キー</b></td>
+                      <td>キーボード右側操作</td>
+                    </tr>
+                    <tr class="row-p4">
+                      <td><span class="player-tag p4-tag">4P (緑)</span></td>
+                      <td><b>矢印キー (↑ ↓ ← →)</b></td>
+                      <td><b>Enter</b> / <b>テンキー 0</b></td>
+                      <td><b>右Shift</b> / <b>/ (スラッシュ)</b></td>
+                      <td>キーボード矢印・テンキー操作</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Section D: Multiplayer Rules & Hybrid Playing -->
+            <div class="guide-modal-section">
+              <h3 class="guide-sec-title">💡 4. プレイ人数選択とハイブリッド接続</h3>
+              <ul class="guide-bullet-list">
+                <li><b>ハイブリッド接続（併用可能）:</b> 1Pはマウス、2Pはコントローラー1台目、3Pはキーボード右側といった自由な組み合わせで遊べます！</li>
+                <li><b>常に4人構成で対戦:</b>
+                  <ul>
+                    <li><b>1人プレイ時:</b> 1P(あなた) vs CPU×3体。CPUの難易度（かんたん/ふつう/むずかしい/おに）を選択可能。</li>
+                    <li><b>2人プレイ時:</b> 1P・2P(人間) vs CPU×2体。</li>
+                    <li><b>3人プレイ時:</b> 1P・2P・3P(人間) vs CPU×1体。</li>
+                    <li><b>4人プレイ時:</b> 1P〜4P全員人間による完全ガチンコ対戦！</li>
+                  </ul>
+                </li>
+                <li><b>4本の銃と全員のレティクル:</b> 参加者全員（プレイヤー・NPC）のコルク銃とレティクルが常に画面上に表示され、狙っている方向に銃口がリアルタイムに連動します。</li>
+                <li><b>勝敗・ルール:</b> 各ステージ10秒×全4ステージ（合計40秒）。カーテンが開いた後、倒れた的は倒れた状態から起き上がってランダムな景品にリスポーンします。最も高いスコアを獲得したプレイヤーが優勝です！</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="start-submit-btn guide-close-btn" id="btn-close-guide-modal">
+              閉じる（戻る）
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AGC 3D World - Hit Visuals & Digital Crack Effects</title>
+    <script type="module" crossorigin src="./assets/index-DmJjJlvR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DsFcmQ9_.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="canvas-container"></div>
+
+      <!-- Screen Flash Overlay -->
+      <div id="screen-flash-overlay" class="screen-flash-overlay"></div>
+
+      <!-- Nebula Boundary Vignette Overlay (TASK_COMPACT_WORLD_AND_NEBULA_BOUNDARY_001) -->
+      <div id="nebula-vignette-overlay" class="nebula-vignette-overlay"></div>
+
+      <!-- Glitch Damage Overlay -->
+      <div id="damage-overlay-container" class="damage-overlay-container damage-lvl-0">
+        <!-- Glitch Scanlines & Vignette -->
+        <div class="glitch-scanlines"></div>
+        <div class="glitch-vignette"></div>
+
+        <!-- Critical Warning Alert -->
+        <div class="critical-warning-banner" id="critical-warning-banner">
+          <span>⚠</span>
+          <span>WARNING: CRITICAL HULL INTEGRITY (REACH STATE)</span>
+        </div>
+      </div>
+
+      <!-- Reticle & Lock-on HUD Overlay -->
+      <div id="reticle-container" class="reticle-container">
+        <!-- Center Flight Crosshair -->
+        <div class="flight-crosshair" id="flight-crosshair">
+          <div class="crosshair-dot"></div>
+          <div class="crosshair-ring"></div>
+          <div class="crosshair-lines"></div>
+        </div>
+
+        <!-- Dynamic Tracking Target Marker -->
+        <div class="target-marker" id="target-marker">
+          <div class="marker-bracket top-left"></div>
+          <div class="marker-bracket top-right"></div>
+          <div class="marker-bracket bottom-left"></div>
+          <div class="marker-bracket bottom-right"></div>
+          <div class="marker-rotating-ring"></div>
+          <div class="marker-diamond"></div>
+          <div class="marker-info">
+            <div class="marker-status" id="marker-status">TARGET LOCK</div>
+            <div class="marker-dist" id="marker-dist">--- u</div>
+            <div class="marker-hp-bar" id="marker-hp-bar">
+              <div class="marker-hp-fill" id="marker-hp-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top HUD Header -->
+      <header class="hud-header">
+        <div class="hud-badge-row">
+          <div class="hud-badge">
+            <span class="status-dot"></span>
+            <span class="hud-title">3D CYBER RUNNER</span>
+            <span class="hud-task-tag">TASK_LEVEL_DESIGN_MENU_AND_PERSISTENCE_001</span>
+          </div>
+          <button id="btn-tuning-toggle" class="btn-tuning-toggle" title="Open Level Design Menu (TAB)">
+            <span class="btn-tuning-icon">⚙</span>
+            <span class="btn-tuning-label">LEVEL DESIGN [TAB]</span>
+          </button>
+        </div>
+        <div class="hud-stats">
+          <div class="stat-item"><span class="stat-label">WAVE:</span> <span class="stat-value wave-value-glow" id="wave-display">WAVE 1</span></div>
+          <div class="stat-item"><span class="stat-label">HOSTILES:</span> <span class="stat-value" id="wave-enemies-left-display">4 / 4</span></div>
+          <div class="stat-item"><span class="stat-label">BOOST:</span> <span class="stat-value boost-value" id="boost-display">100%</span></div>
+          <div class="stat-item"><span class="stat-label">HULL INTEGRITY:</span> <span class="stat-value" id="lives-display">◆◆◆ 100%</span></div>
+          <div class="stat-item"><span class="stat-label">LOCK-ON:</span> <span class="stat-value" id="lockon-status-display">SEARCHING</span></div>
+          <div class="stat-item"><span class="stat-label">TRAIL PENETRATION:</span> <span class="stat-value" id="penetration-display">MAX 2 SEGS (SHATTER)</span></div>
+          <div class="stat-item"><span class="stat-label">TOTAL DEFEATED:</span> <span class="stat-value" id="defeated-count-display">0 TARGETS</span></div>
+          <div class="stat-item"><span class="stat-label">TORUS WARPS:</span> <span class="stat-value" id="shift-count-display">0</span></div>
+          <div class="stat-item"><span class="stat-label">COORDINATES:</span> <span class="stat-value" id="current-cube-display">(0, 0, 0)</span></div>
+          <div class="stat-item"><span class="stat-label">WEAPON:</span> <span class="stat-value" id="power-level-display">POWER LV1</span></div>
+        </div>
+      </header>
+
+      <!-- Off-Screen Tactical Radar Arrows Overlay -->
+      <div id="radar-indicators-container" class="radar-indicators-container"></div>
+
+      <!-- Wave Transition Cyber Banner -->
+      <div id="wave-banner" class="wave-banner">
+        <div class="wave-banner-header">TACTICAL ENGAGEMENT ALERT</div>
+        <div class="wave-banner-title" id="wave-banner-title">WAVE 1 INITIATED</div>
+        <div class="wave-banner-sub" id="wave-banner-sub">HOSTILES DETECTED: 4 CRAFTS | SPEED: 108 u/s</div>
+        <div class="wave-banner-bar"></div>
+      </div>
+
+      <!-- Shift / Warp Notification Banner -->
+      <div id="shift-banner" class="shift-banner">
+        <span class="banner-icon">⚡</span>
+        <span id="shift-banner-text">TORUS WARP TRIGGERED</span>
+      </div>
+
+      <!-- Quick Turn Notification Banner -->
+      <div id="turn-banner" class="shift-banner turn-banner">
+        <span class="banner-icon">↪</span>
+        <span id="turn-banner-text">90° QUICK TURN EXECUTED</span>
+      </div>
+
+      <!-- Level Design Tuning Modal (TASK_LEVEL_DESIGN_MENU_AND_PERSISTENCE_001) -->
+      <div id="tuning-modal" class="tuning-modal hidden">
+        <div class="tuning-backdrop"></div>
+        <div class="tuning-dialog">
+          <div class="tuning-header">
+            <div class="tuning-title-block">
+              <span class="tuning-pause-badge">SIMULATION PAUSED</span>
+              <h2 class="tuning-title">LEVEL DESIGN CALIBRATION</h2>
+              <span class="tuning-subtitle">LIVE TELEMETRY & FLIGHT DYNAMICS CONTROL</span>
+            </div>
+            <button id="btn-tuning-close" class="tuning-close-btn" title="Close and Apply (ESC)">✕ CLOSE [ESC]</button>
+          </div>
+
+          <div class="tuning-tabs">
+            <button class="tuning-tab-btn active" data-tab="tab-player">01 // PLAYER & WEAPON</button>
+            <button class="tuning-tab-btn" data-tab="tab-trail">02 // TRAIL & WORLD</button>
+            <button class="tuning-tab-btn" data-tab="tab-enemy">03 // ENEMY & WAVE</button>
+          </div>
+
+          <div class="tuning-body">
+            <div id="tab-player" class="tuning-pane active"></div>
+            <div id="tab-trail" class="tuning-pane"></div>
+            <div id="tab-enemy" class="tuning-pane"></div>
+          </div>
+
+          <div class="tuning-footer">
+            <div class="tuning-footer-left">
+              <button id="btn-tuning-reset" class="tuning-btn danger">⟲ RESET DEFAULT</button>
+              <button id="btn-tuning-json" class="tuning-btn neutral">📋 EXPORT / IMPORT JSON</button>
+            </div>
+            <div class="tuning-footer-right">
+              <button id="btn-tuning-apply" class="tuning-btn primary">✓ APPLY & RESUME [ESC]</button>
+            </div>
+          </div>
+
+          <!-- JSON Interchange Overlay Drawer -->
+          <div id="tuning-json-drawer" class="tuning-json-drawer hidden">
+            <div class="json-drawer-header">
+              <span>CONFIG JSON INTERCHANGE</span>
+              <button id="btn-json-close" class="json-close-btn">✕</button>
+            </div>
+            <textarea id="tuning-json-textarea" spellcheck="false" placeholder="Paste or edit config JSON here..."></textarea>
+            <div class="json-drawer-actions">
+              <button id="btn-json-copy" class="tuning-btn neutral">COPY TO CLIPBOARD</button>
+              <button id="btn-json-load" class="tuning-btn primary">LOAD FROM JSON</button>
+            </div>
+          </div>
+
+          <!-- Tuning Toast Notification -->
+          <div id="tuning-toast" class="tuning-toast hidden"></div>
+        </div>
+      </div>
+
+      <!-- Footer HUD -->
+      <footer class="hud-footer">
+        <span class="hud-mode-pill">LEVEL DESIGN & LIVE TELEMETRY</span>
+        <span class="hud-guide-text">WASD: Steer | SHIFT: Turbo Boost | SPACE: 90° Turn | TAB: Tuning Menu</span>
+      </footer>
+    </div>
+  </body>
+</html>

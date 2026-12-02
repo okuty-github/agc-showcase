@@ -1,0 +1,67 @@
+{
+  "name": "world_marker",
+  "description": "Low 3-layer beacon placed on grid nodes as a position reference.",
+  "frameWidth": 16,
+  "frameHeight": 16,
+  "slices": 3,
+  "sliceOrder": "bottom-to-top (index 0 = lowest layer)",
+  "pivot": {
+    "x": 8.0,
+    "y": 8.0,
+    "note": "pixel-edge coordinates; exact image center"
+  },
+  "forward": "n/a (symmetric)",
+  "forwardAngleRad": null,
+  "recommendedSliceSpacingPx": 1,
+  "glowColors": [
+    "#1446c8",
+    "#1ec8ff",
+    "#28dcff",
+    "#5ac8d2",
+    "#961414",
+    "#aafaff",
+    "#be6400",
+    "#c8c8c8",
+    "#dcffff",
+    "#ff6e14",
+    "#ff8214",
+    "#ffbe24",
+    "#ffdc78",
+    "#fff0aa",
+    "#fff5aa",
+    "#ffffff",
+    "#ffffff"
+  ],
+  "sheet": "world_marker.png",
+  "layout": "horizontal",
+  "sheetWidth": 48,
+  "sheetHeight": 16,
+  "frames": [
+    {
+      "slice": 0,
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "slice": 1,
+      "x": 16,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "slice": 2,
+      "x": 32,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    }
+  ],
+  "sliceFiles": [
+    "world_marker/world_marker_00.png",
+    "world_marker/world_marker_01.png",
+    "world_marker/world_marker_02.png"
+  ]
+}

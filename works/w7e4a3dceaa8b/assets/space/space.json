@@ -1,0 +1,14 @@
+{
+  "nebulaPuffs": [
+    "nebula_puff_0.png",
+    "nebula_puff_1.png",
+    "nebula_puff_2.png",
+    "nebula_puff_3.png"
+  ],
+  "nebulaNote": "48x48 grayscale, alpha 0/255. Tint with vertex colors; use NearestFilter, no mipmaps, alphaTest 0.5.",
+  "stars": {
+    "star_cross.png": 5,
+    "star_plus.png": 3
+  },
+  "starsNote": "Value = texture size in px. Draw as Points with sizeAttenuation=false and size = texturePx (three.js multiplies size by pixelRatio)."
+}

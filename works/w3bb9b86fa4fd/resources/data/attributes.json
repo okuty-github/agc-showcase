@@ -1,0 +1,76 @@
+{
+  "attributes": [
+    {
+      "id": "fire",
+      "name": "火",
+      "sub": "FIRE",
+      "top": "#ef4444",
+      "bottom": "#b91c1c",
+      "border": "#fca5a5",
+      "effect": "攻撃力上昇・火傷ダメージ"
+    },
+    {
+      "id": "water",
+      "name": "水",
+      "sub": "WATER",
+      "top": "#3b82f6",
+      "bottom": "#1d4ed8",
+      "border": "#bfdbfe",
+      "effect": "HP回復・シールド付与"
+    },
+    {
+      "id": "wind",
+      "name": "風",
+      "sub": "WIND",
+      "top": "#10b981",
+      "bottom": "#047857",
+      "border": "#a7f3d0",
+      "effect": "素早さ上昇・連続攻撃"
+    },
+    {
+      "id": "earth",
+      "name": "土",
+      "sub": "EARTH",
+      "top": "#d97706",
+      "bottom": "#92400e",
+      "border": "#fde68a",
+      "effect": "強固な防御壁・スタン付与"
+    },
+    {
+      "id": "light",
+      "name": "光",
+      "sub": "LIGHT",
+      "top": "#eab308",
+      "bottom": "#ca8a04",
+      "border": "#fef08a",
+      "effect": "全体バフ・闇属性特効"
+    },
+    {
+      "id": "dark",
+      "name": "闇",
+      "sub": "DARK",
+      "top": "#8b5cf6",
+      "bottom": "#5b21b6",
+      "border": "#ddd6fe",
+      "effect": "HP吸収(ドレイン)・デバフ"
+    },
+    {
+      "id": "wild",
+      "name": "汎",
+      "sub": "WILD",
+      "top": "#ec4899",
+      "bottom": "#9333ea",
+      "border": "#fbcfe8",
+      "effect": "ワイルドピース(全属性として役成立)"
+    },
+    {
+      "id": "obstacle",
+      "name": "障",
+      "sub": "BLOCK",
+      "top": "#64748b",
+      "bottom": "#334155",
+      "border": "#cbd5e1",
+      "effect": "お邪魔ピース(役妨害・ペナルティ)"
+    }
+  ]
+}
