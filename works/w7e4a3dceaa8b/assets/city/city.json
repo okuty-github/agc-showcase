@@ -1,0 +1,239 @@
+{
+  "facadeAtlas": {
+    "file": "facade_atlas.png",
+    "tile": 64,
+    "cols": 4,
+    "rows": 3,
+    "slots": {
+      "facades": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "roof": 8,
+      "storefront": 9,
+      "plaza": 10,
+      "park": 11
+    },
+    "tileWorld": {
+      "width": 32,
+      "height": 40,
+      "note": "1 tile = 8 windows (4u) x 8 floors (5u)"
+    }
+  },
+  "signAtlas": {
+    "file": "sign_atlas.png",
+    "vertical": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 48,
+        "text": "ラーメン",
+        "color": "#32ecd6"
+      },
+      {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 48,
+        "text": "ホテル",
+        "color": "#ffa83c"
+      },
+      {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 48,
+        "text": "カラオケ",
+        "color": "#60b6ff"
+      },
+      {
+        "x": 48,
+        "y": 0,
+        "w": 16,
+        "h": 48,
+        "text": "薬局",
+        "color": "#cef6ff"
+      },
+      {
+        "x": 64,
+        "y": 0,
+        "w": 16,
+        "h": 48,
+        "text": "電脳",
+        "color": "#78ffba"
+      },
+      {
+        "x": 80,
+        "y": 0,
+        "w": 16,
+        "h": 48,
+        "text": "居酒屋",
+        "color": "#f054dc"
+      },
+      {
+        "x": 96,
+        "y": 0,
+        "w": 16,
+        "h": 48,
+        "text": "質屋",
+        "color": "#32ecd6"
+      },
+      {
+        "x": 112,
+        "y": 0,
+        "w": 16,
+        "h": 48,
+        "text": "整備工場",
+        "color": "#ffa83c"
+      },
+      {
+        "x": 128,
+        "y": 0,
+        "w": 16,
+        "h": 48,
+        "text": "寿司",
+        "color": "#60b6ff"
+      },
+      {
+        "x": 144,
+        "y": 0,
+        "w": 16,
+        "h": 48,
+        "text": "ゲーム",
+        "color": "#cef6ff"
+      }
+    ],
+    "horizontal": [
+      {
+        "x": 0,
+        "y": 48,
+        "w": 48,
+        "h": 16,
+        "text": "BAR",
+        "color": "#60b6ff"
+      },
+      {
+        "x": 48,
+        "y": 48,
+        "w": 48,
+        "h": 16,
+        "text": "HOTEL",
+        "color": "#cef6ff"
+      },
+      {
+        "x": 96,
+        "y": 48,
+        "w": 48,
+        "h": 16,
+        "text": "24H",
+        "color": "#78ffba"
+      },
+      {
+        "x": 144,
+        "y": 48,
+        "w": 48,
+        "h": 16,
+        "text": "NOODLE",
+        "color": "#f054dc"
+      },
+      {
+        "x": 0,
+        "y": 64,
+        "w": 48,
+        "h": 16,
+        "text": "OPEN",
+        "color": "#32ecd6"
+      },
+      {
+        "x": 48,
+        "y": 64,
+        "w": 48,
+        "h": 16,
+        "text": "CLINIC",
+        "color": "#ffa83c"
+      },
+      {
+        "x": 96,
+        "y": 64,
+        "w": 48,
+        "h": 16,
+        "text": "DATA",
+        "color": "#60b6ff"
+      },
+      {
+        "x": 144,
+        "y": 64,
+        "w": 48,
+        "h": 16,
+        "text": "CYBER",
+        "color": "#cef6ff"
+      }
+    ]
+  },
+  "billboardAtlas": {
+    "file": "billboard_atlas.png",
+    "w": 64,
+    "h": 32,
+    "frames": 2,
+    "designs": [
+      {
+        "row": 0,
+        "y": 0,
+        "frames": 2
+      },
+      {
+        "row": 1,
+        "y": 32,
+        "frames": 2
+      },
+      {
+        "row": 2,
+        "y": 64,
+        "frames": 2
+      },
+      {
+        "row": 3,
+        "y": 96,
+        "frames": 2
+      },
+      {
+        "row": 4,
+        "y": 128,
+        "frames": 2
+      },
+      {
+        "row": 5,
+        "y": 160,
+        "frames": 2
+      }
+    ]
+  },
+  "ground": {
+    "file": "ground_tile.png",
+    "tileWorld": 150.0,
+    "street": 36.0,
+    "note": "top-left corner = intersection centre"
+  },
+  "skyline": {
+    "file": "skyline.png"
+  },
+  "moon": {
+    "file": "moon.png"
+  },
+  "palette": {
+    "teal": "#32ecd6",
+    "sky": "#60b6ff",
+    "ice": "#cef6ff",
+    "mint": "#78ffba",
+    "amber": "#ffa83c",
+    "magenta": "#f054dc",
+    "warm": "#ffe0b0"
+  }
+}

@@ -4,9 +4,10 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AGC 3D World - Hit Visuals & Digital Crack Effects</title>
-    <script type="module" crossorigin src="./assets/index-DmJjJlvR.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DsFcmQ9_.css">
+    <title>TRACER // 3D CYBER CITY</title>
+    <style>.hud-stats.debug-hidden{display:none}.hud-header{align-items:center;transform:translate(-50%);z-index:30!important;top:14px!important;left:50%!important}#ui-scanlines-overlay{pointer-events:none;z-index:9;opacity:.22;background:url(assets/ui/scanlines.png);position:absolute;inset:0}.damage-overlay-container{opacity:0;background:url(assets/ui/vignette_damage.png) 0 0/100% 100% no-repeat;transition:opacity .15s ease-out}.damage-overlay-container.damage-lvl-0{opacity:0}.damage-overlay-container.damage-lvl-1{opacity:.45}.damage-overlay-container.damage-lvl-2{opacity:.82}.damage-overlay-container .glitch-scanlines,.damage-overlay-container .glitch-vignette{display:none}.nebula-vignette-overlay{background:url(assets/ui/vignette_nebula.png) 0 0/100% 100% no-repeat!important}#ui-hud-layer{transform-origin:50%;pointer-events:none;z-index:12;width:1920px;height:1080px;display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}#ui-hud-layer.active{display:block}#ui-hud-layer canvas.ui-txt{image-rendering:pixelated;display:block}.ui-panel-cyan{box-sizing:border-box;border:28px solid #0000;border-image:url(assets/ui/panel_cyan.png) 28 fill/28px;position:absolute}.ui-panel-magenta{box-sizing:border-box;border:28px solid #0000;border-image:url(assets/ui/panel_magenta.png) 28 fill/28px;position:absolute}.ui-bar-wrap{align-items:center;gap:12px;display:flex;position:absolute}.ui-bar-box{box-sizing:border-box;border-style:solid;border-width:0 16px;border-image:url(assets/ui/bar_frame.png) 0 16 fill/0 16px;height:28px;position:relative}.ui-bar-fill{transition:width 80ms linear;position:absolute;top:7px;bottom:7px;left:-4px}.ui-bar-seg{pointer-events:none;background:url(assets/ui/bar_segments.png);position:absolute;top:7px;bottom:7px;left:-4px}.flight-crosshair .crosshair-dot,.flight-crosshair .crosshair-ring,.flight-crosshair .crosshair-lines{display:none}.flight-crosshair{width:128px;height:128px}#ui-reticle-img{width:128px;height:128px;image-rendering:pixelated;display:block}.target-marker .marker-bracket,.target-marker .marker-rotating-ring,.target-marker .marker-diamond{display:none}#ui-bracket-img{width:160px;height:160px;image-rendering:pixelated;pointer-events:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}.marker-hp-fill{background:url(assets/ui/bar_fill_magenta.png) 0 0/100% 100% no-repeat!important}.wave-banner,.shift-banner{box-shadow:none!important;-webkit-backdrop-filter:none!important;background:0 0!important;border:40px solid!important;border-width:40px 56px!important;border-image:url(assets/ui/banner_frame.png) 40 56 fill/40px 56px!important;padding:0 18px!important}.shift-banner.alert-frame,.wave-banner.alert-frame{border-image:url(assets/ui/banner_frame_alert.png) 40 56 fill/40px 56px!important}.radar-arrow{background:url(assets/ui/radar_arrow.png) 50%/contain no-repeat!important;border:none!important;width:48px!important;height:48px!important}.radar-indicator.is-danger .radar-arrow{background-image:url(assets/ui/radar_arrow_danger.png)!important}#ui-outgame-canvas{object-fit:contain;z-index:25;cursor:pointer;width:100%;height:100%;display:none;position:absolute;inset:0}#ui-outgame-canvas.active{display:block}</style>
+    <script type="module" crossorigin src="./assets/index-DIBePYH-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-WLBo3JwL.css">
   </head>
   <body>
     <div id="app">
@@ -17,6 +18,47 @@
 
       <!-- Nebula Boundary Vignette Overlay (TASK_COMPACT_WORLD_AND_NEBULA_BOUNDARY_001) -->
       <div id="nebula-vignette-overlay" class="nebula-vignette-overlay"></div>
+
+      <!-- UI Pack Scanlines Overlay -->
+      <div id="ui-scanlines-overlay"></div>
+
+      <!-- 1920x1080 Scaled Neon UI HUD Layer -->
+      <div id="ui-hud-layer">
+        <!-- Top-Left: Wave & Hostiles Panel (5% safe margin) -->
+        <div id="ui-wave-panel" class="ui-panel-cyan" style="left: 96px; top: 54px; width: 320px; height: 120px;">
+          <canvas id="ui-wave-icon" width="40" height="40" style="position: absolute; left: -6px; top: -10px;"></canvas>
+          <canvas id="ui-wave-text" class="ui-txt" style="position: absolute; left: 42px; top: -8px;"></canvas>
+          <canvas id="ui-hostiles-text" class="ui-txt" style="position: absolute; left: -4px; top: 32px;"></canvas>
+        </div>
+
+        <!-- Top-Right: Defeated / Score & Weapon Panel (5% safe margin) -->
+        <div id="ui-score-panel" class="ui-panel-magenta" style="right: 96px; top: 54px; width: 300px; height: 112px;">
+          <canvas id="ui-score-label" class="ui-txt" style="position: absolute; left: -6px; top: -12px;"></canvas>
+          <canvas id="ui-score-val" class="ui-txt" style="position: absolute; left: -6px; top: 22px;"></canvas>
+        </div>
+
+        <!-- Bottom-Left: Hull & Boost Bars (5% safe margin) -->
+        <div id="ui-hull-wrap" class="ui-bar-wrap" style="left: 96px; bottom: 108px;">
+          <canvas id="ui-hull-icon" width="40" height="40"></canvas>
+          <div class="ui-bar-box" style="width: 320px;">
+            <div id="ui-hull-fill" class="ui-bar-fill" style="width: 296px; background: url('assets/ui/bar_fill_cyan.png') 0 0 / 100% 100%;"></div>
+            <div id="ui-hull-seg" class="ui-bar-seg" style="width: 296px;"></div>
+          </div>
+          <canvas id="ui-hull-pct" class="ui-txt"></canvas>
+        </div>
+
+        <div id="ui-boost-wrap" class="ui-bar-wrap" style="left: 96px; bottom: 54px;">
+          <canvas id="ui-boost-icon" width="40" height="40"></canvas>
+          <div class="ui-bar-box" style="width: 260px;">
+            <div id="ui-boost-fill" class="ui-bar-fill" style="width: 236px; background: url('assets/ui/bar_fill_amber.png') 0 0 / 100% 100%;"></div>
+            <div id="ui-boost-seg" class="ui-bar-seg" style="width: 236px;"></div>
+          </div>
+          <canvas id="ui-boost-pct" class="ui-txt"></canvas>
+        </div>
+      </div>
+
+      <!-- Title / Outgame 2D Canvas -->
+      <canvas id="ui-outgame-canvas" width="1600" height="900"></canvas>
 
       <!-- Glitch Damage Overlay -->
       <div id="damage-overlay-container" class="damage-overlay-container damage-lvl-0">
@@ -35,6 +77,7 @@
       <div id="reticle-container" class="reticle-container">
         <!-- Center Flight Crosshair -->
         <div class="flight-crosshair" id="flight-crosshair">
+          <img id="ui-reticle-img" src="./assets/ui/reticle.png" alt="" />
           <div class="crosshair-dot"></div>
           <div class="crosshair-ring"></div>
           <div class="crosshair-lines"></div>
@@ -42,6 +85,7 @@
 
         <!-- Dynamic Tracking Target Marker -->
         <div class="target-marker" id="target-marker">
+          <img id="ui-bracket-img" src="./assets/ui/target_bracket.png" alt="" />
           <div class="marker-bracket top-left"></div>
           <div class="marker-bracket top-right"></div>
           <div class="marker-bracket bottom-left"></div>
@@ -71,7 +115,7 @@
             <span class="btn-tuning-label">LEVEL DESIGN [TAB]</span>
           </button>
         </div>
-        <div class="hud-stats">
+        <div class="hud-stats debug-hidden" id="hud-stats-debug">
           <div class="stat-item"><span class="stat-label">WAVE:</span> <span class="stat-value wave-value-glow" id="wave-display">WAVE 1</span></div>
           <div class="stat-item"><span class="stat-label">HOSTILES:</span> <span class="stat-value" id="wave-enemies-left-display">4 / 4</span></div>
           <div class="stat-item"><span class="stat-label">BOOST:</span> <span class="stat-value boost-value" id="boost-display">100%</span></div>

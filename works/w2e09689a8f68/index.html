@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>2D Top-Down Action - Phaser Game</title>
     <meta name="description" content="2D見下ろし型アクションゲーム。プレイヤー移動、自動照準弾丸、エネミー生成、ステータス設定UIを搭載。" />
-    <script type="module" crossorigin src="./assets/index-DVRHk7HG.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-N2ZcJXtS.css">
+    <script type="module" crossorigin src="./assets/index-B2EC2T0T.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BtvXSHOZ.css">
   </head>
   <body>
     <div id="app"></div>
@@ -27,11 +27,40 @@
       </div>
     </section>
 
-    <!-- ステータス設定UI（「z」キーで表示/非表示切替） -->
-    <aside id="status-settings-ui" class="status-panel hidden" aria-label="ステータス設定">
+    <!-- キッチンカーUI（画面中央表示・接触時に表示＆一時停止） -->
+    <section id="food-truck-panel" class="food-truck-panel hidden" aria-label="キッチンカーショップ">
+      <div class="food-truck-header">
+        <div class="food-truck-title-group">
+          <h2 class="food-truck-title">🚚 キッチンカー</h2>
+          <span id="food-truck-money-badge" class="food-truck-money-badge">0$</span>
+        </div>
+        <span class="food-truck-hint">A/D左右移動 ・ W/S上下移動 ・ Space決定</span>
+      </div>
+      <div id="food-truck-mode-banner" class="food-truck-mode-banner hidden"></div>
+      <div id="food-truck-offers" class="food-truck-offers">
+        <!-- main.ts から3枠の商品カードを横並び1列で動的生成（買う(XX$)のみ） -->
+      </div>
+      <div class="food-truck-footer">
+        <button type="button" id="food-truck-reroll-btn" class="food-truck-action-btn reroll">
+          リロール(0$)
+        </button>
+        <button type="button" id="food-truck-lock-btn" class="food-truck-action-btn lock">
+          ロック(0$)
+        </button>
+        <button type="button" id="food-truck-exclude-btn" class="food-truck-action-btn exclude">
+          除外 : 10/10
+        </button>
+        <button type="button" id="food-truck-dismiss-btn" class="food-truck-action-btn dismiss">
+          見送る
+        </button>
+      </div>
+    </section>
+
+    <!-- [Z] プレイヤー専用デバッグ設定パネル（「z」キーで表示/非表示切替・敵項目完全除外） -->
+    <aside id="status-settings-ui" class="status-panel hidden" aria-label="プレイヤーデバッグ設定">
       <div class="status-panel-header">
-        <h2 class="status-panel-title">ステータス設定</h2>
-        <span class="status-panel-badge">[Z] キーで閉じる</span>
+        <h2 class="status-panel-title">[Z] プレイヤーデバッグ設定</h2>
+        <span class="status-panel-badge">W/S選択・A/D数値・Spaceトグル</span>
       </div>
       <div class="status-panel-body">
         <section id="player-attack-setting" class="status-item">
@@ -43,18 +72,6 @@
             <button type="button" id="player-attack-decrease" class="status-btn" aria-label="攻撃力を下げる">−</button>
             <input type="number" id="player-attack-value" class="status-input status-value" min="1" value="1" aria-label="プレイヤーの攻撃力設定" />
             <button type="button" id="player-attack-increase" class="status-btn" aria-label="攻撃力を上げる">＋</button>
-          </div>
-        </section>
-
-        <section id="enemy-hp-setting" class="status-item">
-          <div class="status-item-info">
-            <span class="status-item-label">敵のHP設定</span>
-            <span class="status-item-desc">エネミーの最大HP</span>
-          </div>
-          <div class="status-item-controls">
-            <button type="button" id="enemy-hp-decrease" class="status-btn" aria-label="敵HPを下げる">−</button>
-            <input type="number" id="enemy-hp-value" class="status-input status-value" min="1" value="2" aria-label="敵のHP設定" />
-            <button type="button" id="enemy-hp-increase" class="status-btn" aria-label="敵HPを上げる">＋</button>
           </div>
         </section>
 
@@ -70,42 +87,6 @@
           </div>
         </section>
 
-        <section id="enemy-attack-setting" class="status-item">
-          <div class="status-item-info">
-            <span class="status-item-label">敵の攻撃力設定</span>
-            <span class="status-item-desc">エネミーの攻撃力</span>
-          </div>
-          <div class="status-item-controls">
-            <button type="button" id="enemy-attack-decrease" class="status-btn" aria-label="敵攻撃力を下げる">−</button>
-            <input type="number" id="enemy-attack-value" class="status-input status-value" min="1" value="1" aria-label="敵の攻撃力設定" />
-            <button type="button" id="enemy-attack-increase" class="status-btn" aria-label="敵攻撃力を上げる">＋</button>
-          </div>
-        </section>
-
-        <section id="aerial-enemy-hp-setting" class="status-item">
-          <div class="status-item-info">
-            <span class="status-item-label">空中敵のHP設定</span>
-            <span class="status-item-desc">空中敵の最大HP</span>
-          </div>
-          <div class="status-item-controls">
-            <button type="button" id="aerial-enemy-hp-decrease" class="status-btn" aria-label="空中敵HPを下げる">−</button>
-            <input type="number" id="aerial-enemy-hp-value" class="status-input status-value" min="1" value="2" aria-label="空中敵のHP設定" />
-            <button type="button" id="aerial-enemy-hp-increase" class="status-btn" aria-label="空中敵HPを上げる">＋</button>
-          </div>
-        </section>
-
-        <section id="aerial-enemy-attack-setting" class="status-item">
-          <div class="status-item-info">
-            <span class="status-item-label">空中敵の攻撃力設定</span>
-            <span class="status-item-desc">空中敵の攻撃力</span>
-          </div>
-          <div class="status-item-controls">
-            <button type="button" id="aerial-enemy-attack-decrease" class="status-btn" aria-label="空中敵攻撃力を下げる">−</button>
-            <input type="number" id="aerial-enemy-attack-value" class="status-input status-value" min="1" value="1" aria-label="空中敵の攻撃力設定" />
-            <button type="button" id="aerial-enemy-attack-increase" class="status-btn" aria-label="空中敵攻撃力を上げる">＋</button>
-          </div>
-        </section>
-
         <section id="player-regen-setting" class="status-item">
           <div class="status-item-info">
             <span class="status-item-label">プレイヤーHPリジェネ設定</span>
@@ -113,7 +94,7 @@
           </div>
           <div class="status-item-controls">
             <button type="button" id="player-regen-decrease" class="status-btn" aria-label="HPリジェネを下げる">−</button>
-            <input type="number" id="player-regen-value" class="status-input status-value" min="0" value="1" aria-label="プレイヤーHPリジェネ設定" />
+            <input type="number" id="player-regen-value" class="status-input status-value" min="0" step="0.5" value="1" aria-label="プレイヤーHPリジェネ設定" />
             <button type="button" id="player-regen-increase" class="status-btn" aria-label="HPリジェネを上げる">＋</button>
           </div>
         </section>
@@ -165,8 +146,84 @@
             <button type="button" id="player-stamina-regen-increase" class="status-btn" aria-label="スタミナ回復量を上げる">＋</button>
           </div>
         </section>
+
+        <section id="game-clear-timer-setting" class="status-item">
+          <div class="status-item-info">
+            <span class="status-item-label">クリアまでのタイマー</span>
+            <span class="status-item-desc">ゲームクリア到達時間 (秒)</span>
+          </div>
+          <div class="status-item-controls">
+            <button type="button" id="game-clear-timer-decrease" class="status-btn" aria-label="クリアまでのタイマーを下げる">−</button>
+            <input type="number" id="game-clear-timer-value" class="status-input status-value" min="1" value="300" aria-label="クリアまでのタイマー設定" />
+            <button type="button" id="game-clear-timer-increase" class="status-btn" aria-label="クリアまでのタイマーを上げる">＋</button>
+          </div>
+        </section>
       </div>
     </aside>
+
+    <!-- [X] 地上敵デバッグ設定パネル（双方向リアルタイム編集・最大5行スクロール） -->
+    <aside id="debug-panel-ground-enemy" class="status-panel debug-panel debug-panel-ground hidden" aria-label="地上敵デバッグ設定">
+      <div class="status-panel-header">
+        <h2 class="status-panel-title">[X] 地上敵デバッグ設定</h2>
+        <span class="status-panel-badge">W/S選択・A/D数値・Spaceトグル</span>
+      </div>
+      <div id="debug-panel-ground-enemy-body" class="status-panel-body"></div>
+    </aside>
+
+    <!-- [C] 空敵デバッグ設定パネル（双方向リアルタイム編集・最大5行スクロール） -->
+    <aside id="debug-panel-aerial-enemy" class="status-panel debug-panel debug-panel-aerial hidden" aria-label="空敵デバッグ設定">
+      <div class="status-panel-header">
+        <h2 class="status-panel-title">[C] 空敵デバッグ設定</h2>
+        <span class="status-panel-badge">W/S選択・A/D数値・Spaceトグル</span>
+      </div>
+      <div id="debug-panel-aerial-enemy-body" class="status-panel-body"></div>
+    </aside>
+
+    <!-- [V] イベント・ドロップ・デバッグ設定パネル（双方向リアルタイム編集・最大5行スクロール） -->
+    <aside id="debug-panel-event-drop" class="status-panel debug-panel debug-panel-event hidden" aria-label="イベント・ドロップデバッグ設定">
+      <div class="status-panel-header">
+        <h2 class="status-panel-title">[V] イベント・ドロップ設定</h2>
+        <span class="status-panel-badge">W/S選択・A/D数値・Spaceトグル</span>
+      </div>
+      <div id="debug-panel-event-drop-body" class="status-panel-body"></div>
+    </aside>
+
+    <!-- ランキングモーダルUI（上位10人分表示・ランクイン時名前入力・localStorage永続化） -->
+    <section id="ranking-modal" class="ranking-modal hidden" aria-label="ランキング">
+      <div class="ranking-modal-card">
+        <div class="ranking-modal-header">
+          <h2 id="ranking-modal-title" class="ranking-modal-title">🏆 ランキング (TOP 10)</h2>
+        </div>
+
+        <div id="ranking-entry-form" class="ranking-entry-form hidden">
+          <div id="ranking-entry-prompt" class="ranking-entry-prompt">TOP 10 ランクイン！名前を入力してください</div>
+          <div class="ranking-entry-row">
+            <input type="text" id="ranking-name-input" class="ranking-name-input" maxlength="16" placeholder="No Name" aria-label="プレイヤー名" />
+            <button type="button" id="ranking-submit-btn" class="ranking-submit-btn">決定</button>
+          </div>
+        </div>
+
+        <div class="ranking-table-wrap">
+          <table class="ranking-table">
+            <thead>
+              <tr>
+                <th id="ranking-col-rank">順位</th>
+                <th id="ranking-col-name">なまえ</th>
+                <th id="ranking-col-char">キャラ</th>
+                <th id="ranking-col-weapon">初期武器</th>
+                <th id="ranking-col-time">生存時間</th>
+                <th id="ranking-col-kills">撃破数</th>
+              </tr>
+            </thead>
+            <tbody id="ranking-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="ranking-modal-footer">
+          <button type="button" id="ranking-back-btn" class="ranking-back-btn">戻る</button>
+        </div>
+      </div>
+    </section>
 
   </body>
 </html>

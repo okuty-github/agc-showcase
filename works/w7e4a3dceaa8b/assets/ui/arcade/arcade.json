@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "canvas": [
+    1920,
+    1080
+  ],
+  "files": {
+    "module": "src/crtScreen.ts",
+    "shader": "src/crtScreenShader.ts"
+  },
+  "note": "値の元データ。実装は src/crtScreen.ts(CrtScreen)。CRT_DEFAULTS はこの値と同じ。",
+  "transition": {
+    "toGame": {
+      "glitchSec": 0.9,
+      "flattenDelaySec": 0.75,
+      "flattenSec": 0.8,
+      "note": "グリッチで画面が切り替わる→終盤から湾曲が平らに戻る(合計 約1.55秒)"
+    },
+    "toOutgame": {
+      "curveBackSec": 0.5,
+      "glitchDelaySec": 0.35,
+      "glitchSec": 0.9,
+      "note": "まず湾曲が戻り始め、途中からグリッチで切り替わる(合計 約1.25秒)"
+    },
+    "uProgress": "0→1 を ease-in-out で変化 (A画面→B画面)",
+    "uGlitch": "sin(pi*進行度) で山なり。被弾時は 0.3 前後を短く足してもよい"
+  },
+  "mode": "fullscreen-crt",
+  "legacyBezel": {
+    "note": "筐体風フレーム案(不採用)。bezel_arcade.png / crt_glass.png は使わない",
+    "screenRect": {
+      "x": 240,
+      "y": 124,
+      "w": 1440,
+      "h": 810,
+      "radius": 36
+    }
+  },
+  "presets": {
+    "out": {
+      "uCurve": 0.2,
+      "uCorner": 0.035,
+      "uVignette": 0.45,
+      "uGlass": 1.4,
+      "uScan": 0.55,
+      "uMask": 0.35,
+      "uGlow": 0.45,
+      "uAberr": 1.0,
+      "uNoise": 0.3
+    },
+    "in": {
+      "uCurve": 0.0,
+      "uCorner": 0.001,
+      "uVignette": 0.2,
+      "uGlass": 0.35,
+      "uScan": 0.12,
+      "uMask": 0.08,
+      "uGlow": 0.3,
+      "uAberr": 0.15,
+      "uNoise": 0.0
+    }
+  }
+}

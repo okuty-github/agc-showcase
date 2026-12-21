@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "sampleRate": 44100,
+  "format": "ogg",
+  "se": {
+    "shot": {
+      "file": "se/shot.ogg",
+      "volume": 0.45,
+      "category": "player",
+      "minIntervalMs": 70,
+      "durationSec": 0.11,
+      "use": "自機の自動射撃 1 発ごと"
+    },
+    "enemy_shot": {
+      "file": "se/enemy_shot.ogg",
+      "volume": 0.4,
+      "category": "enemy",
+      "minIntervalMs": 90,
+      "durationSec": 0.16,
+      "use": "敵の発砲"
+    },
+    "hit": {
+      "file": "se/hit.ogg",
+      "volume": 0.6,
+      "category": "combat",
+      "minIntervalMs": 40,
+      "durationSec": 0.14,
+      "use": "弾が敵に命中 (撃破しない)"
+    },
+    "explode": {
+      "file": "se/explode.ogg",
+      "volume": 0.8,
+      "category": "combat",
+      "minIntervalMs": 60,
+      "durationSec": 1.0,
+      "use": "敵の撃破"
+    },
+    "player_damage": {
+      "file": "se/player_damage.ogg",
+      "volume": 0.9,
+      "category": "player",
+      "minIntervalMs": 200,
+      "durationSec": 0.5,
+      "use": "自機の被弾"
+    },
+    "boost": {
+      "file": "se/boost.ogg",
+      "volume": 0.6,
+      "category": "player",
+      "minIntervalMs": 400,
+      "durationSec": 0.7,
+      "use": "ブースト開始"
+    },
+    "quick_turn": {
+      "file": "se/quick_turn.ogg",
+      "volume": 0.6,
+      "category": "player",
+      "minIntervalMs": 200,
+      "durationSec": 0.28,
+      "use": "クイックターン"
+    },
+    "lock_on": {
+      "file": "se/lock_on.ogg",
+      "volume": 0.55,
+      "category": "ui",
+      "minIntervalMs": 150,
+      "durationSec": 0.26,
+      "use": "ロックオン成立"
+    },
+    "wave_start": {
+      "file": "se/wave_start.ogg",
+      "volume": 0.7,
+      "category": "ui",
+      "minIntervalMs": 500,
+      "durationSec": 1.3,
+      "use": "ウェーブ開始バナー"
+    },
+    "warp": {
+      "file": "se/warp.ogg",
+      "volume": 0.7,
+      "category": "ui",
+      "minIntervalMs": 500,
+      "durationSec": 0.9,
+      "use": "ワープ (ステージ境界)"
+    },
+    "ui_move": {
+      "file": "se/ui_move.ogg",
+      "volume": 0.5,
+      "category": "ui",
+      "minIntervalMs": 30,
+      "durationSec": 0.05,
+      "use": "メニューのカーソル移動"
+    },
+    "ui_confirm": {
+      "file": "se/ui_confirm.ogg",
+      "volume": 0.65,
+      "category": "ui",
+      "minIntervalMs": 100,
+      "durationSec": 0.32,
+      "use": "メニューの決定 (START など)"
+    },
+    "low_hull": {
+      "file": "se/low_hull.ogg",
+      "volume": 0.6,
+      "category": "ui",
+      "minIntervalMs": 800,
+      "durationSec": 0.55,
+      "use": "耐久が少ない間の警告 (点滅に合わせて繰り返す)"
+    },
+    "building_hit": {
+      "file": "se/building_hit.ogg",
+      "volume": 0.8,
+      "category": "player",
+      "minIntervalMs": 200,
+      "durationSec": 0.4,
+      "use": "建物への衝突"
+    },
+    "game_over": {
+      "file": "se/game_over.ogg",
+      "volume": 0.8,
+      "category": "ui",
+      "minIntervalMs": 1000,
+      "durationSec": 2.0,
+      "use": "ゲームオーバー"
+    },
+    "glass_break": {
+      "file": "se/glass_break.ogg",
+      "volume": 0.75,
+      "category": "trail",
+      "minIntervalMs": 40,
+      "durationSec": 0.5,
+      "use": "トレイルに弾が命中して割れる (連鎖の起点)"
+    },
+    "glass_tick_a": {
+      "file": "se/glass_tick_a.ogg",
+      "volume": 0.5,
+      "category": "trail",
+      "minIntervalMs": 18,
+      "durationSec": 0.13,
+      "use": "連鎖破壊で 1 セグメントが割れる (a/b/c をランダムに)"
+    },
+    "glass_tick_b": {
+      "file": "se/glass_tick_b.ogg",
+      "volume": 0.5,
+      "category": "trail",
+      "minIntervalMs": 18,
+      "durationSec": 0.13,
+      "use": "連鎖破壊で 1 セグメントが割れる"
+    },
+    "glass_tick_c": {
+      "file": "se/glass_tick_c.ogg",
+      "volume": 0.5,
+      "category": "trail",
+      "minIntervalMs": 18,
+      "durationSec": 0.13,
+      "use": "連鎖破壊で 1 セグメントが割れる"
+    },
+    "glass_cascade": {
+      "file": "se/glass_cascade.ogg",
+      "volume": 0.85,
+      "category": "trail",
+      "minIntervalMs": 120,
+      "durationSec": 1.5,
+      "use": "敵撃破でトレイルが全崩壊 / 大きな連鎖の締め"
+    }
+  },
+  "bgm": {
+    "combat": {
+      "file": "bgm/combat.ogg",
+      "volume": 0.5,
+      "loop": true,
+      "bpm": 128,
+      "bars": 16,
+      "durationSec": 30.0,
+      "use": "戦闘中 (ループ)"
+    },
+    "title": {
+      "file": "bgm/title.ogg",
+      "volume": 0.5,
+      "loop": true,
+      "bpm": 88,
+      "bars": 16,
+      "durationSec": 43.636,
+      "use": "タイトル・リザルト (ループ)"
+    }
+  },
+  "events": {
+    "タイトル表示": {
+      "bgm": "title"
+    },
+    "START 決定 (タイトル → 戦闘)": {
+      "se": "ui_confirm",
+      "bgm": "combat",
+      "note": "BGM は 1 秒ほどでクロスフェード"
+    },
+    "戦闘 → リザルト/タイトル": {
+      "bgm": "title"
+    },
+    "メニューの上下": {
+      "se": "ui_move"
+    },
+    "自機の発砲": {
+      "se": "shot"
+    },
+    "敵の発砲": {
+      "se": "enemy_shot"
+    },
+    "敵に命中": {
+      "se": "hit"
+    },
+    "敵撃破": {
+      "se": "explode"
+    },
+    "自機被弾": {
+      "se": "player_damage"
+    },
+    "建物衝突": {
+      "se": "building_hit"
+    },
+    "ブースト開始": {
+      "se": "boost"
+    },
+    "クイックターン": {
+      "se": "quick_turn"
+    },
+    "ロックオン": {
+      "se": "lock_on"
+    },
+    "ウェーブ開始": {
+      "se": "wave_start"
+    },
+    "ワープ": {
+      "se": "warp"
+    },
+    "耐久 30% 未満": {
+      "se": "low_hull",
+      "note": "0.8 秒以上の間隔で繰り返す"
+    },
+    "ゲームオーバー": {
+      "se": "game_over",
+      "bgm": "stop"
+    },
+    "トレイル命中 (連鎖の起点)": {
+      "se": "glass_break"
+    },
+    "連鎖破壊 1 セグメントごと": {
+      "se": [
+        "glass_tick_a",
+        "glass_tick_b",
+        "glass_tick_c"
+      ],
+      "note": "ランダムに選び、連鎖が進むほど playbackRate を 1.0→1.5 に上げると音階が上がる。過密時は間引く"
+    },
+    "敵撃破でトレイル全崩壊": {
+      "se": "glass_cascade",
+      "note": "最初に 1 回だけ。続くセグメントの tick は間引く"
+    }
+  }
+}

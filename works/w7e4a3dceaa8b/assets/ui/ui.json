@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "theme": "neon",
+  "referenceResolution": [
+    1920,
+    1080
+  ],
+  "note": "スライス値は border-image-slice / 9-slice の上下左右余白(px)。anchor は参考配置で、実装側で調整してよい。",
+  "palette": {
+    "cyan": "#00f0ff",
+    "magenta": "#ff2bd6",
+    "amber": "#ffb020",
+    "white": "#e1f5ff",
+    "panel": "#050a18",
+    "violet": "#783cff",
+    "red": "#ff283c"
+  },
+  "panels": {
+    "cyan": {
+      "file": "panel_cyan.png",
+      "size": [
+        96,
+        96
+      ],
+      "slice": 28
+    },
+    "magenta": {
+      "file": "panel_magenta.png",
+      "size": [
+        96,
+        96
+      ],
+      "slice": 28
+    },
+    "amber": {
+      "file": "panel_amber.png",
+      "size": [
+        96,
+        96
+      ],
+      "slice": 28
+    }
+  },
+  "bar": {
+    "frame": {
+      "file": "bar_frame.png",
+      "size": [
+        256,
+        28
+      ],
+      "sliceX": 16,
+      "sliceY": 0
+    },
+    "fillInset": {
+      "left": 12,
+      "right": 12,
+      "top": 7,
+      "bottom": 7
+    },
+    "fills": {
+      "cyan": "bar_fill_cyan.png",
+      "magenta": "bar_fill_magenta.png",
+      "amber": "bar_fill_amber.png"
+    },
+    "segments": {
+      "file": "bar_segments.png",
+      "tile": [
+        8,
+        16
+      ]
+    },
+    "usage": "frame の内側(fillInset)に fill を幅%で伸縮 → 上に segments をリピートで重ねる"
+  },
+  "reticle": {
+    "normal": {
+      "file": "reticle.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": "screen-center"
+    },
+    "lock": {
+      "file": "reticle_lock.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": "screen-center"
+    }
+  },
+  "targetBracket": {
+    "normal": {
+      "file": "target_bracket.png",
+      "size": [
+        192,
+        192
+      ],
+      "note": "敵スクリーン位置に中心を合わせ、距離で拡縮"
+    },
+    "lock": {
+      "file": "target_bracket_lock.png",
+      "size": [
+        192,
+        192
+      ]
+    }
+  },
+  "radarArrow": {
+    "normal": {
+      "file": "radar_arrow.png",
+      "size": [
+        64,
+        64
+      ],
+      "pointing": "up",
+      "note": "上向き。敵方向に rotate"
+    },
+    "danger": {
+      "file": "radar_arrow_danger.png",
+      "size": [
+        64,
+        64
+      ],
+      "pointing": "up"
+    }
+  },
+  "banner": {
+    "normal": {
+      "file": "banner_frame.png",
+      "size": [
+        512,
+        128
+      ],
+      "sliceX": 56,
+      "sliceY": 40
+    },
+    "alert": {
+      "file": "banner_frame_alert.png",
+      "size": [
+        512,
+        128
+      ],
+      "sliceX": 56,
+      "sliceY": 40
+    }
+  },
+  "overlays": {
+    "damage": {
+      "file": "vignette_damage.png",
+      "size": [
+        512,
+        512
+      ],
+      "note": "全画面に引き伸ばし。被弾量に応じ opacity"
+    },
+    "nebula": {
+      "file": "vignette_nebula.png",
+      "size": [
+        512,
+        512
+      ],
+      "note": "境界接近時に opacity"
+    },
+    "scanlines": {
+      "file": "scanlines.png",
+      "size": [
+        4,
+        4
+      ],
+      "note": "全画面 repeat (opacity 0.3〜1)"
+    }
+  },
+  "icons": {
+    "cellSize": [
+      48,
+      48
+    ],
+    "order": [
+      "hull",
+      "boost",
+      "lock",
+      "wave",
+      "enemy",
+      "warp",
+      "turn",
+      "weapon"
+    ],
+    "files": {
+      "cyan": "icons_cyan.png",
+      "magenta": "icons_magenta.png",
+      "amber": "icons_amber.png"
+    },
+    "rects": {
+      "hull": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "boost": [
+        48,
+        0,
+        48,
+        48
+      ],
+      "lock": [
+        96,
+        0,
+        48,
+        48
+      ],
+      "wave": [
+        144,
+        0,
+        48,
+        48
+      ],
+      "enemy": [
+        192,
+        0,
+        48,
+        48
+      ],
+      "warp": [
+        240,
+        0,
+        48,
+        48
+      ],
+      "turn": [
+        288,
+        0,
+        48,
+        48
+      ],
+      "weapon": [
+        336,
+        0,
+        48,
+        48
+      ]
+    },
+    "meaning": {
+      "hull": "機体耐久",
+      "boost": "ブースト",
+      "lock": "ロックオン",
+      "wave": "ウェーブ",
+      "enemy": "敵残数",
+      "warp": "ワープ",
+      "turn": "クイックターン",
+      "weapon": "武器"
+    }
+  },
+  "font": {
+    "charset": " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ:/%-.+()<>!#*,",
+    "columns": 16,
+    "cell": [
+      24,
+      32
+    ],
+    "advance": 18,
+    "glyphOffset": [
+      4,
+      5
+    ],
+    "glyphSize": [
+      15,
+      21
+    ],
+    "files": {
+      "cyan": "font_cyan.png",
+      "magenta": "font_magenta.png",
+      "white": "font_white.png"
+    },
+    "note": "大文字のみ。小文字は toUpperCase() して描く。charset のインデックス → (idx%columns, idx/columns) のセル。"
+  },
+  "titleLogo": {
+    "file": "title_logo.png",
+    "size": [
+      720,
+      241
+    ],
+    "text": {
+      "main": [
+        "TRACER"
+      ],
+      "sub": "3D CYBER CITY"
+    },
+    "note": "画面上部中央に配置。ゲーム名は仮(再生成で差し替え可)"
+  },
+  "button": {
+    "size": [
+      256,
+      64
+    ],
+    "slice": 24,
+    "states": [
+      "normal",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "files": {
+      "cyan": {
+        "normal": "button_cyan_normal.png",
+        "hover": "button_cyan_hover.png",
+        "pressed": "button_cyan_pressed.png",
+        "disabled": "button_cyan_disabled.png"
+      },
+      "magenta": {
+        "normal": "button_magenta_normal.png",
+        "hover": "button_magenta_hover.png",
+        "pressed": "button_magenta_pressed.png",
+        "disabled": "button_magenta_disabled.png"
+      }
+    },
+    "usage": "cyan=通常項目、magenta=主ボタン(START等)。ラベルはビットマップフォント(white)を中央に描く。hover=マウスオン/選択中、pressed=押下中、disabled=無効"
+  },
+  "menuCursor": {
+    "cyan": {
+      "file": "menu_cursor.png",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "magenta": {
+      "file": "menu_cursor_magenta.png",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "note": "右向き三角。キーボード選択中の項目の左に置く"
+  },
+  "layout": {
+    "hullBar": {
+      "anchor": "bottom-left",
+      "margin": [
+        48,
+        48
+      ],
+      "size": [
+        320,
+        36
+      ]
+    },
+    "boostBar": {
+      "anchor": "bottom-left",
+      "margin": [
+        48,
+        96
+      ],
+      "size": [
+        260,
+        28
+      ]
+    },
+    "wavePanel": {
+      "anchor": "top-left",
+      "margin": [
+        32,
+        32
+      ],
+      "size": [
+        320,
+        120
+      ]
+    },
+    "scorePanel": {
+      "anchor": "top-right",
+      "margin": [
+        32,
+        32
+      ],
+      "size": [
+        280,
+        100
+      ]
+    },
+    "banner": {
+      "anchor": "top-center",
+      "margin": [
+        0,
+        120
+      ],
+      "size": [
+        720,
+        160
+      ]
+    }
+  }
+}

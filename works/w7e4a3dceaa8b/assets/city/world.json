@@ -1,0 +1,55 @@
+{
+  "_about": "ワールド設定。ゲーム側はこのファイルを読むだけで、数値をソースに書かない。単位はワールド座標 (u)、角度は度、色は #rrggbb。詳細は docs/CITY_DESIGN.md の「3-1. ワールド設定」",
+  "version": 4,
+
+  "city": {
+    "seed": 1,
+    "playHalf": 1050,
+    "cityHalf": 2100,
+    "pitch": 150,
+    "street": 36,
+    "ceiling": 520,
+    "floor": 12,
+    "plazaRate": 0.07,
+    "traffic": 480,
+    "edgeClearInner": 60,
+    "edgeClearOuter": 300,
+    "centerTower": true,
+    "towerHeight": 880
+  },
+
+  "atmosphere": {
+    "horizon": "#15344e",
+    "fogDensity": 0.0018,
+    "glow": "#2b6688",
+    "zenith": "#081530",
+    "sunset": { "color": "#ff8c4a", "strength": 0.6, "azimuth": 53 },
+    "skyBands": 64,
+    "skyline": "#ffffff",
+    "moon": { "visible": true, "azimuth": 327, "elevation": 32, "size": 150, "color": "#ffffff" },
+    "outerGround": "#101c28",
+    "signBrightness": 1.0,
+    "billboardBrightness": 1.0
+  },
+
+  "lighting": {
+    "faceShade": { "east": 0.82, "west": 0.66, "south": 0.95, "north": 0.74 },
+    "baseShade": 0.45,
+    "storefrontBaseShade": 0.7,
+    "wallTint": { "hueMin": 187, "hueMax": 223, "saturation": 0.3, "whiten": 0.5, "brightnessMin": 0.85, "brightnessMax": 1.15 },
+    "neonBrightness": 1.0,
+    "carColors": { "head": "#fff0d0", "tail": "#ff9a40", "other": "#60d0ff", "headRate": 0.5, "tailRate": 0.35 }
+  },
+
+  "autoTurn": {
+    "yawSpeed": 1.85,
+    "pitchSpeed": 1.45,
+    "releaseInset": 30
+  },
+
+  "spawn": {
+    "player": { "minY": 150, "maxY": 220, "clearance": 40 },
+    "enemy":  { "minY": 80,  "maxY": 400, "clearance": 30 },
+    "drone":  { "minY": 50,  "maxY": 260, "clearance": 25, "count": 24 }
+  }
+}

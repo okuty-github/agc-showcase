@@ -1,0 +1,24 @@
+{
+  "_about": "プリセット: 霧の夜。霧が濃く視界が狭い (約 550u)。ネオンを強めて霧の中で光が浮くようにする。使うときは loadCityAssets('/assets/city/', 'world_fog.json')",
+  "base": "world.json",
+
+  "atmosphere": {
+    "horizon": "#2e4850",
+    "fogDensity": 0.0034,
+    "glow": "#3e6a72",
+    "zenith": "#142630",
+    "sunset": { "strength": 0 },
+    "skyBands": 40,
+    "skyline": "#6a8088",
+    "moon": { "visible": false },
+    "outerGround": "#1e3036",
+    "signBrightness": 1.15,
+    "billboardBrightness": 1.15
+  },
+
+  "lighting": {
+    "faceShade": { "east": 0.8, "west": 0.72, "south": 0.86, "north": 0.76 },
+    "baseShade": 0.6,
+    "neonBrightness": 1.25
+  }
+}

@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>下町縁日 射的処 - お祭りの的あて 3D</title>
-    <script type="module" crossorigin src="./assets/index-x3KCdqXg.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-FcMemC11.css">
+    <script type="module" crossorigin src="./assets/index-ZR6Xkwv5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Sq3OYOjP.css">
   </head>
   <body>
     <div id="app">
@@ -44,7 +44,8 @@
                 <button class="stage-btn" data-stage="3" id="btn-stage-3">3: 奥行き</button>
                 <button class="stage-btn" data-stage="4" id="btn-stage-4">4: 妨害</button>
                 <button class="stage-btn guide-btn" id="btn-open-hud-guide" title="操作・接続ガイドを開く">📖 ガイド</button>
-                <button class="stage-btn settings-btn" id="btn-open-settings" title="人数・NPC難易度設定を開く">⚙️ 設定</button>
+                <button class="stage-btn menu-btn" id="btn-open-menu" title="メニュー（音量・設定）を開く">☰ メニュー</button>
+                <button class="stage-btn settings-btn" id="btn-open-settings" title="人数・NPC難易度設定を開く">⚙️ 人数</button>
               </div>
             </div>
           </div>
@@ -298,9 +299,14 @@
                 <div class="setting-title">
                   <span class="step-num">③</span> 複数人プレイ 接続＆操作ガイド
                 </div>
-                <button type="button" class="btn-guide-detail" id="btn-open-guide-modal" title="別ウィンドウで詳しい解説を見る">
-                  📖 詳しい解説を開く
-                </button>
+                <div class="start-top-actions">
+                  <button type="button" class="btn-guide-detail" id="btn-open-start-menu" title="音量などの基本メニューを開く">
+                    ☰ メニュー
+                  </button>
+                  <button type="button" class="btn-guide-detail" id="btn-open-guide-modal" title="別ウィンドウで詳しい解説を見る">
+                    📖 詳しい解説を開く
+                  </button>
+                </div>
               </div>
 
               <!-- Live Gamepad Connection Status Bar -->
@@ -333,13 +339,13 @@
 
               <!-- Quick Controls Comparison Table / Tabs -->
               <div class="guide-toggle-tabs">
-                <button type="button" class="guide-tab-btn active" data-tab="gamepad" id="tab-btn-gamepad">🎮 コントローラー操作</button>
-                <button type="button" class="guide-tab-btn" data-tab="keyboard" id="tab-btn-keyboard">⌨️ キーボード＆マウス操作</button>
+                <button type="button" class="guide-tab-btn active" data-tab="keyboard" id="tab-btn-keyboard">🖱️ マウス＆キーボード操作</button>
+                <button type="button" class="guide-tab-btn" data-tab="gamepad" id="tab-btn-gamepad">🎮 コントローラー操作</button>
                 <button type="button" class="guide-tab-btn" data-tab="notice" id="tab-btn-notice">⚠️ 接続手順とブラウザ注意点</button>
               </div>
 
               <!-- Tab 1: Gamepad Guide Content -->
-              <div class="guide-tab-panel active" id="tab-panel-gamepad">
+              <div class="guide-tab-panel" id="tab-panel-gamepad" style="display: none;">
                 <div class="guide-table-wrap">
                   <table class="guide-table">
                     <thead>
@@ -389,7 +395,7 @@
               </div>
 
               <!-- Tab 2: Keyboard & Mouse Guide Content -->
-              <div class="guide-tab-panel" id="tab-panel-keyboard" style="display: none;">
+              <div class="guide-tab-panel active" id="tab-panel-keyboard" style="display: flex;">
                 <div class="guide-table-wrap">
                   <table class="guide-table">
                     <thead>
@@ -510,7 +516,7 @@
               🏮 もう一度対戦する 🏮
             </button>
             <button type="button" class="result-btn config-btn" id="btn-back-to-settings">
-              ⚙️ 人数・難易度を変える
+              🏠 タイトルへ戻る
             </button>
           </div>
         </div>
@@ -659,6 +665,157 @@
               閉じる（戻る）
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           Basic Menu Modal (基本「メニュー」：音量・ミュート設定)
+           ============================================================ -->
+      <div id="menu-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-dialog festival-box menu-modal-box">
+          <div class="modal-header">
+            <span class="modal-lantern">🏮</span>
+            <div class="modal-title-wrap">
+              <h2 class="modal-main-title">メニュー</h2>
+              <div class="modal-sub-title">サウンド・基本設定（変更は自動保存されます）</div>
+            </div>
+            <span class="modal-lantern">🏮</span>
+          </div>
+
+          <div class="modal-body menu-modal-body">
+            <div class="menu-control-row">
+              <div class="menu-control-label">
+                <span>🎵 BGM音量</span>
+                <span class="menu-val-badge" id="menu-bgm-val">70%</span>
+              </div>
+              <input type="range" id="menu-bgm-volume" class="menu-slider" min="0" max="100" step="1" value="70" />
+            </div>
+
+            <div class="menu-control-row">
+              <div class="menu-control-label">
+                <span>🔊 効果音（SE）音量</span>
+                <span class="menu-val-badge" id="menu-se-val">85%</span>
+              </div>
+              <input type="range" id="menu-se-volume" class="menu-slider" min="0" max="100" step="1" value="85" />
+            </div>
+
+            <div class="menu-control-row menu-mute-row">
+              <div class="menu-control-label">
+                <span>🔇 サウンド全体ミュート</span>
+              </div>
+              <button type="button" class="choice-btn menu-mute-btn" id="btn-menu-mute">
+                🔊 サウンド ON
+              </button>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="start-submit-btn guide-close-btn" id="btn-close-menu-modal">
+              閉じる（戻る）
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           Command Menu Modal (隠しコマンド「0619」で開くパラメータ調整メニュー)
+           ============================================================ -->
+      <div id="command-menu-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-dialog festival-box command-modal-box">
+          <div class="modal-header">
+            <span class="modal-lantern">🛠️</span>
+            <div class="modal-title-wrap">
+              <h2 class="modal-main-title">コマンドメニュー</h2>
+              <div class="modal-sub-title">ゲームパラメータ調整（即時反映・localStorage自動保存）</div>
+            </div>
+            <span class="modal-lantern">🛠️</span>
+          </div>
+
+          <div class="modal-body command-modal-body">
+            <div class="command-grid">
+              <div class="cmd-item">
+                <div class="cmd-label"><span>⏱ 各ステージ制限時間</span><span class="cmd-val" id="cmd-val-stageDuration">10秒</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="stageDuration" min="3" max="60" step="1" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>🔄 リロード時間</span><span class="cmd-val" id="cmd-val-reloadDuration">2.8秒</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="reloadDuration" min="0.4" max="6.0" step="0.2" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>🎯 的の当たり判定倍率</span><span class="cmd-val" id="cmd-val-targetHitScale">1.0x</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="targetHitScale" min="0.5" max="2.5" step="0.1" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>⚪ コルク弾の判定サイズ</span><span class="cmd-val" id="cmd-val-bulletRadius">0.08m</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="bulletRadius" min="0.03" max="0.25" step="0.01" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>🚧 お邪魔判定倍率</span><span class="cmd-val" id="cmd-val-obstacleHitScale">1.0x</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="obstacleHitScale" min="0.3" max="2.0" step="0.1" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>🔫 最大装弾数（残弾数）</span><span class="cmd-val" id="cmd-val-maxAmmo">5発</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="maxAmmo" min="1" max="20" step="1" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>⏳ 的のリスポーン時間</span><span class="cmd-val" id="cmd-val-respawnTime">2.0秒</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="respawnTime" min="0.4" max="6.0" step="0.2" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>⭐ スコア倍率</span><span class="cmd-val" id="cmd-val-scoreMultiplier">1.0x</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="scoreMultiplier" min="0.5" max="5.0" step="0.1" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>🤖 NPC 照準速度倍率</span><span class="cmd-val" id="cmd-val-npcAimSpeedScale">1.0x</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="npcAimSpeedScale" min="0.3" max="2.5" step="0.1" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>🤖 NPC 発射頻度倍率</span><span class="cmd-val" id="cmd-val-npcFireRateScale">1.0x</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="npcFireRateScale" min="0.3" max="2.5" step="0.1" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>🤖 NPC 命中精度倍率</span><span class="cmd-val" id="cmd-val-npcAccuracyScale">1.0x</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="npcAccuracyScale" min="0.3" max="2.5" step="0.1" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>💨 コルク弾速</span><span class="cmd-val" id="cmd-val-bulletSpeed">32</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="bulletSpeed" min="12" max="65" step="1" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>🌍 コルク重力</span><span class="cmd-val" id="cmd-val-bulletGravity">2.2</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="bulletGravity" min="0" max="12" step="0.2" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>🎡 ギミック・的移動速度</span><span class="cmd-val" id="cmd-val-gimmickSpeedScale">1.0x</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="gimmickSpeedScale" min="0.3" max="2.5" step="0.1" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>🖱️ マウス照準感度</span><span class="cmd-val" id="cmd-val-mouseSensitivity">1.00x</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="mouseSensitivity" min="0.5" max="2.0" step="0.05" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>🎮 コントローラーデッドゾーン</span><span class="cmd-val" id="cmd-val-gamepadDeadzone">0.22</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="gamepadDeadzone" min="0.05" max="0.45" step="0.01" />
+              </div>
+              <div class="cmd-item">
+                <div class="cmd-label"><span>🏮 カーテン開閉スピード</span><span class="cmd-val" id="cmd-val-curtainSpeedScale">1.0x</span></div>
+                <input type="range" class="menu-slider cmd-slider" data-key="curtainSpeedScale" min="0.4" max="3.0" step="0.1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer command-footer-btns">
+            <button type="button" class="result-btn config-btn" id="btn-cmd-reset">
+              🔄 初期値に戻す
+            </button>
+            <button type="button" class="result-btn rematch-btn" id="btn-cmd-copy">
+              📋 パラメータをコピー (JSON)
+            </button>
+            <button type="button" class="start-submit-btn guide-close-btn" id="btn-close-command-modal">
+              閉じる
+            </button>
+          </div>
+          <div class="cmd-status-msg" id="cmd-status-msg"></div>
         </div>
       </div>
     </div>

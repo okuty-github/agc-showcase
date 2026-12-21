@@ -1,0 +1,18 @@
+{
+  "_about": "ライティング版。world.json を土台に描画方式を lit にする。数値はデモ右上の調整パネルで決めて COPY render JSON で貼る。ゲーム側は CityRenderer で描く必要がある (docs/CITY_DESIGN.md)",
+  "base": "world.json",
+  "render": {
+    "style": "lit",
+    "exposure": 1.0,
+    "bloom": { "strength": 0.5, "radius": 0.45, "threshold": 0.9 },
+    "ambient": { "sky": "#6a9ee0", "ground": "#2a3550", "intensity": 2.5 },
+    "moonLight": { "color": "#a8c4ff", "intensity": 4.5 },
+    "shadows": { "enabled": true, "range": 320, "mapSize": 2048 },
+    "neonLights": { "count": 10, "intensity": 900, "distance": 140 },
+    "windowGlow": 1.1,
+    "wallBrightness": 4.5,
+    "neonGlow": 1.4,
+    "roughness": 0.8,
+    "metalness": 0.1
+  }
+}

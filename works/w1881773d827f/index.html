@@ -1,238 +1,734 @@
 <!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Phaser Game Base - AGC</title>
-    <script type="module" crossorigin src="./assets/index-8vaNItee.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Crh-Rb0X.css">
-  </head>
-  <body>
-    <div id="app"></div>
 
-    <!-- ゲーム開始前（役割選択・タイトル待機）モーダル -->
-    <div id="start-modal" class="game-modal">
-      <div class="modal-card">
-        <div class="modal-header">
-          <h2 class="modal-title">役割を選択してスタート</h2>
-          <p class="modal-subtitle">操作する役割を選んでください（いつでも右上パネルで切替可能）</p>
-        </div>
-        <div class="role-selection-group">
-          <!-- アタッカー（前で打つ） -->
-          <button type="button" id="btn-role-attacker" class="role-card selected">
-            <div class="role-badge">前衛操作</div>
-            <div class="role-name">アタッカー<span class="role-subname">（前で打つ）</span></div>
-            <div class="role-desc">前衛を操作して球を打ち返す役割</div>
-            <div class="role-meta">味方前衛：あなた ／ 味方バー：CPU</div>
-          </button>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Phaser Game Base - AGC</title>
+  <script type="module" crossorigin src="./assets/index-rQN3Y09v.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-1bII996t.css">
+</head>
 
-          <!-- キーパー（後ろで守る） -->
-          <button type="button" id="btn-role-keeper" class="role-card">
-            <div class="role-badge keeper-badge">バー操作</div>
-            <div class="role-name">キーパー<span class="role-subname">（後ろで守る）</span></div>
-            <div class="role-desc">後ろのバーを操作してゴールを守る役割</div>
-            <div class="role-meta">味方前衛：CPU ／ 味方バー：あなた</div>
-          </button>
+<body>
+  <div id="app"></div>
+
+  <!-- ゲーム開始前（役割選択・タイトル待機）モーダル -->
+  <div id="start-modal" class="game-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">役割を選択してスタート</h2>
+        <p class="modal-subtitle">操作する役割を選んでください（いつでも左端パネルで切替可能）</p>
+      </div>
+      <div class="role-selection-group">
+        <!-- アタッカー（前で打つ） -->
+        <button type="button" id="btn-role-attacker" class="role-card selected">
+          <div class="role-badge">前衛操作</div>
+          <div class="role-name">アタッカー<span class="role-subname">（前で打つ）</span></div>
+          <div class="role-desc">前衛を操作して球を打ち返す役割</div>
+          <div class="role-meta">味方前衛：あなた ／ 味方バー：CPU</div>
+        </button>
+
+        <!-- キーパー（後ろで守る） -->
+        <button type="button" id="btn-role-keeper" class="role-card">
+          <div class="role-badge keeper-badge">バー操作</div>
+          <div class="role-name">キーパー<span class="role-subname">（後ろで守る）</span></div>
+          <div class="role-desc">後ろのバーを操作してゴールを守る役割</div>
+          <div class="role-meta">味方前衛：CPU ／ 味方バー：あなた</div>
+        </button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="btn-game-start" class="btn-start-game">ゲームスタート</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ゲーム終了（勝敗決着）モーダル -->
+  <div id="game-over-modal" class="game-modal" style="display: none;">
+    <div class="modal-card end-card">
+      <div class="end-header">
+        <div id="end-status-text" class="end-status">LEFT WIN</div>
+        <div id="end-score-text" class="end-score">LEFT 0 : 0 RIGHT</div>
+      </div>
+      <div class="end-actions">
+        <button type="button" id="btn-to-title" class="btn-end-action btn-secondary">タイトル</button>
+        <button type="button" id="btn-retry" class="btn-end-action btn-primary">リトライ</button>
+      </div>
+      <div id="end-auto-return-text" class="end-auto-return"></div>
+    </div>
+  </div>
+
+  <!-- 画面左端の確認・調整パネル（初期非表示・Zキーで表示切替） -->
+  <div id="tuning-panel" class="tuning-panel dom-panel-hidden">
+    <div class="panel-header">
+      <span class="panel-title">パラメータ調整</span>
+      <span class="panel-tag tuning-tag">TUNING</span>
+    </div>
+    <div class="panel-body">
+      <!-- リアルタイム速度モニター -->
+      <div class="monitor-card">
+        <div class="monitor-label">現在ボール速度</div>
+        <div class="monitor-value-row">
+          <span id="monitor-ball-speed" class="monitor-value">280</span>
+          <span class="monitor-unit">px/s</span>
         </div>
-        <div class="modal-actions">
-          <button type="button" id="btn-game-start" class="btn-start-game">ゲームスタート</button>
+      </div>
+
+      <!-- 調整パラメータ群 -->
+      <div class="tuning-group">
+        <!-- 最低速度（下限） -->
+        <div class="tuning-row">
+          <label for="input-min-speed" class="tuning-label">最低速度 (下限)</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-min-speed" class="tuning-input" value="300" min="50" max="800" step="10" />
+            <span class="input-unit">px/s</span>
+          </div>
+        </div>
+
+        <!-- 最高速度（上限）および有効/無効 -->
+        <div class="tuning-row">
+          <label for="input-max-speed" class="tuning-label">最高速度 (上限)</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-max-speed" class="tuning-input" value="800" min="200" max="1500" step="20" />
+            <span class="input-unit">px/s</span>
+          </div>
+        </div>
+        <div class="tuning-row toggle-row">
+          <span class="tuning-sublabel">上限制限 有効化</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="check-enable-max-speed" checked />
+            <span class="toggle-slider"></span>
+          </label>
+          <span id="badge-max-speed-status" class="status-badge enabled-badge">有効</span>
+        </div>
+
+        <!-- ボール初速 -->
+        <div class="tuning-row">
+          <label for="input-initial-speed" class="tuning-label">ボール初速</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-initial-speed" class="tuning-input" value="300" min="100" max="800"
+              step="10" />
+            <span class="input-unit">px/s</span>
+          </div>
+        </div>
+
+        <!-- ボール半径 -->
+        <div class="tuning-row">
+          <label for="input-ball-radius" class="tuning-label">ボール半径</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-ball-radius" class="tuning-input" value="12" min="4" max="40" step="1" />
+            <span class="input-unit">px</span>
+          </div>
+        </div>
+
+        <!-- 前衛移動速度 -->
+        <div class="tuning-row">
+          <label for="input-vanguard-speed" class="tuning-label">前衛移動速度</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-vanguard-speed" class="tuning-input" value="360" min="50" max="1000"
+              step="10" />
+            <span class="input-unit">px/s</span>
+          </div>
+        </div>
+
+        <!-- タッチ時前衛ずらし距離 -->
+        <div class="tuning-row">
+          <label for="input-touch-offset-x" class="tuning-label">タッチ時ずらし距離</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-touch-offset-x" class="tuning-input" value="40" min="0" max="200" step="5" />
+            <span class="input-unit">px</span>
+          </div>
+        </div>
+
+        <!-- タッチ時1フレーム最大移動距離 -->
+        <div class="tuning-row">
+          <label for="input-touch-max-step" class="tuning-label">タッチ時1F最大移動</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-touch-max-step" class="tuning-input" value="36" min="1" max="200" step="2" />
+            <span class="input-unit">px</span>
+          </div>
+        </div>
+
+        <!-- 前衛当たり判定 (自動反射 hitRadius) -->
+        <div class="tuning-row">
+          <label for="input-hit-radius" class="tuning-label">前衛当たり判定</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-hit-radius" class="tuning-input" value="54" min="15" max="150" step="2" />
+            <span class="input-unit">px</span>
+          </div>
+        </div>
+
+        <!-- 敵陣方向補正の強さ -->
+        <div class="tuning-row">
+          <label for="input-vanguard-forward-bias" class="tuning-label">敵陣方向補正</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-vanguard-forward-bias" class="tuning-input" value="0.2" min="0" max="0.95"
+              step="0.05" />
+            <span class="input-unit">成分</span>
+          </div>
+        </div>
+
+        <!-- 前衛移動速度の球速反映係数 -->
+        <div class="tuning-row">
+          <label for="input-vanguard-velocity-influence" class="tuning-label">前衛速度反映係数</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-vanguard-velocity-influence" class="tuning-input" value="0.5" min="0"
+              max="2.0" step="0.1" />
+            <span class="input-unit">倍</span>
+          </div>
+        </div>
+
+        <!-- 前衛低速減速の基準速度 -->
+        <div class="tuning-row">
+          <label for="input-vanguard-slow-threshold" class="tuning-label">前衛減速基準速度</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-vanguard-slow-threshold" class="tuning-input" value="200" min="0"
+              max="1200" step="10" />
+            <span class="input-unit">px/s</span>
+          </div>
+        </div>
+
+        <!-- 前衛低速時の球減速割合 -->
+        <div class="tuning-row">
+          <label for="input-vanguard-slow-decel-rate" class="tuning-label">前衛低速減速割合</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-vanguard-slow-decel-rate" class="tuning-input" value="0.85" min="0.1"
+              max="1.0" step="0.05" />
+            <span class="input-unit">倍</span>
+          </div>
+        </div>
+
+        <!-- 核の耐久最大値（次試合開始時に反映） -->
+        <div class="tuning-row">
+          <label for="input-core-max-hp" class="tuning-label">核の耐久回数</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-core-max-hp" class="tuning-input" value="3" min="1" max="5" step="1" />
+            <span class="input-unit">回</span>
+          </div>
+        </div>
+
+        <!-- 核被弾・破壊演出 ON/OFF -->
+        <div class="tuning-row toggle-row">
+          <span class="tuning-sublabel">核被弾・破壊演出</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="check-core-effects-enabled" checked />
+            <span class="toggle-slider"></span>
+          </label>
+          <span id="badge-core-effects-enabled" class="status-badge enabled-badge">ON</span>
+        </div>
+
+        <!-- 開発用：右前衛 矢印キー操作 ON/OFF -->
+        <div class="tuning-row toggle-row">
+          <span class="tuning-sublabel">右前衛 矢印キー操作 (開発用)</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="check-right-vanguard-arrow-control" />
+            <span class="toggle-slider"></span>
+          </label>
+          <span id="badge-right-vanguard-arrow-control" class="status-badge disabled-badge">OFF</span>
+        </div>
+
+        <!-- 受付参加の長押し時間 -->
+        <div class="tuning-row">
+          <label for="input-join-long-press-seconds" class="tuning-label">参加長押し時間</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-join-long-press-seconds" class="tuning-input" value="0.8" min="0.2"
+              max="3.0" step="0.1" />
+            <span class="input-unit">s</span>
+          </div>
+        </div>
+
+        <!-- 打撃加速量 -->
+        <div class="tuning-row">
+          <label for="input-hit-accel" class="tuning-label">打撃時加速量</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-hit-accel" class="tuning-input" value="40" min="0" max="150" step="5" />
+            <span class="input-unit">px/s</span>
+          </div>
+        </div>
+
+        <!-- 前衛スタン時間 -->
+        <div class="tuning-row">
+          <label for="input-stun-duration" class="tuning-label">前衛スタン時間</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-stun-duration" class="tuning-input" value="0.4" min="0.05" max="3.0"
+              step="0.05" />
+            <span class="input-unit">s</span>
+          </div>
+        </div>
+
+        <!-- 被弾時の減速割合 -->
+        <div class="tuning-row">
+          <label for="input-slowdown-rate" class="tuning-label">被弾減速割合</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-slowdown-rate" class="tuning-input" value="0.7" min="0.1" max="1.0"
+              step="0.05" />
+            <span class="input-unit">倍</span>
+          </div>
+        </div>
+
+        <!-- 味方前衛 CPU化 -->
+        <div class="tuning-row toggle-row">
+          <span class="tuning-sublabel">味方前衛 CPU化 (WASD/SPACE)</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="check-player-vanguard-cpu" />
+            <span class="toggle-slider"></span>
+          </label>
+          <span id="badge-player-vanguard-cpu" class="status-badge disabled-badge">OFF</span>
+        </div>
+
+        <!-- 味方バー CPU化 -->
+        <div class="tuning-row toggle-row">
+          <span class="tuning-sublabel">味方バー CPU化 (←→/↑↓)</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="check-player-bar-cpu" checked />
+            <span class="toggle-slider"></span>
+          </label>
+          <span id="badge-player-bar-cpu" class="status-badge enabled-badge">ON</span>
+        </div>
+
+        <!-- 打ち分け（左右入力角度） -->
+        <div class="tuning-row toggle-row">
+          <span class="tuning-sublabel">打ち分け（A/D左右入力角度）</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="check-directional-shot" checked />
+            <span class="toggle-slider"></span>
+          </label>
+          <span id="badge-directional-shot" class="status-badge enabled-badge">ON</span>
+        </div>
+
+        <!-- 打ち分け角度変化量 -->
+        <div class="tuning-row">
+          <label for="input-directional-angle" class="tuning-label">打ち分け角度量</label>
+          <div class="input-unit-wrap">
+            <input type="range" id="input-directional-angle" class="tuning-range tuning-input" value="20" min="0"
+              max="45" step="1" />
+            <span id="label-directional-angle-val" class="input-unit">20°</span>
+          </div>
+        </div>
+
+        <!-- 同時ボール上限数（基本1球化 / 分裂アイテム4-b） -->
+        <div class="tuning-row">
+          <label for="input-max-ball-count" class="tuning-label">同時ボール上限</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-max-ball-count" class="tuning-input" value="1" min="1" max="16" step="1" />
+            <span class="input-unit">個</span>
+          </div>
+        </div>
+
+        <!-- スマッシュ検証デバッグメニュー（折りたたみ・表示ON/OFF切替対応） -->
+        <div id="smash-debug-section" class="smash-debug-section">
+          <div class="smash-debug-header">
+            <span class="smash-debug-title">スマッシュ検証デバッグ</span>
+            <button type="button" id="btn-toggle-smash-debug" class="btn-collapse-toggle">表示中</button>
+          </div>
+          <div id="smash-debug-menu-body" class="smash-debug-body">
+            <!-- 1打撃あたりのチャージ増加量 -->
+            <div class="tuning-row">
+              <label for="input-smash-charge-per-hit" class="tuning-label">チャージ増加量</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-smash-charge-per-hit" class="tuning-input" value="10" min="5" max="100"
+                  step="5" />
+                <span class="input-unit">%</span>
+              </div>
+            </div>
+
+            <!-- スマッシュ速度モード切替 -->
+            <div class="tuning-row">
+              <label for="select-smash-speed-mode" class="tuning-label">スマッシュ速度モード</label>
+              <div class="input-unit-wrap">
+                <select id="select-smash-speed-mode" class="tuning-select">
+                  <option value="fixed" selected>固定速度</option>
+                  <option value="multiplier">倍率</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- スマッシュ固定速度 -->
+            <div id="row-smash-fixed-speed" class="tuning-row">
+              <label for="input-smash-fixed-speed" class="tuning-label">スマッシュ固定速度</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-smash-fixed-speed" class="tuning-input" value="1000" min="200" max="2500"
+                  step="20" />
+                <span class="input-unit">px/s</span>
+              </div>
+            </div>
+
+            <!-- スマッシュ速度倍率 -->
+            <div id="row-smash-speed-mult" class="tuning-row">
+              <label for="input-smash-speed-mult" class="tuning-label">スマッシュ速度倍率</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-smash-speed-mult" class="tuning-input" value="1.6" min="1.1" max="3.0"
+                  step="0.05" />
+                <span class="input-unit">倍</span>
+              </div>
+            </div>
+
+            <!-- 常にスマッシュ状態（無限MAX） -->
+            <div class="tuning-row toggle-row">
+              <span class="tuning-sublabel">常時スマッシュ (無限MAX)</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="check-always-smash-max" />
+                <span class="toggle-slider"></span>
+              </label>
+              <span id="badge-always-smash-max" class="status-badge disabled-badge">OFF</span>
+            </div>
+
+            <!-- スマッシュ打ち返し時アタッカーひるみ ON/OFF -->
+            <div class="tuning-row toggle-row">
+              <span class="tuning-sublabel">打ち返し時ひるみ</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="check-smash-rebound-flinch" checked />
+                <span class="toggle-slider"></span>
+              </label>
+              <span id="badge-smash-rebound-flinch" class="status-badge enabled-badge">ON</span>
+            </div>
+
+            <!-- スマッシュ打ち返し時ひるみ時間 -->
+            <div id="row-smash-rebound-flinch-duration" class="tuning-row">
+              <label for="input-smash-rebound-flinch-duration" class="tuning-label">ひるみ時間</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-smash-rebound-flinch-duration" class="tuning-input" value="0.25" min="0.05"
+                  max="1.0" step="0.05" />
+                <span class="input-unit">秒</span>
+              </div>
+            </div>
+
+            <!-- 強制テスト発動ボタン群 -->
+            <div class="debug-btn-grid">
+              <button type="button" id="btn-debug-player-charge-max" class="btn-debug-action">味方即MAX</button>
+              <button type="button" id="btn-debug-cpu-charge-max" class="btn-debug-action">相手即MAX</button>
+              <button type="button" id="btn-debug-charge-reset" class="btn-debug-action btn-debug-reset">全リセット</button>
+            </div>
+
+            <!-- リアルタイム状態モニター -->
+            <div id="smash-debug-monitor" class="smash-debug-monitor">
+              <div class="smash-monitor-row">
+                <span class="smash-monitor-key">味方チャージ:</span>
+                <span id="monitor-smash-player-charge" class="smash-monitor-val">0%</span>
+                <span class="smash-monitor-key">相手:</span>
+                <span id="monitor-smash-cpu-charge" class="smash-monitor-val">0%</span>
+              </div>
+              <div class="smash-monitor-row">
+                <span class="smash-monitor-key">球状態:</span>
+                <span id="monitor-smash-ball-state" class="smash-monitor-val">通常球</span>
+                <span id="monitor-smash-ball-speed" class="smash-monitor-val">280 px/s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- キーパー（バー）総合検証デバッグメニュー（折りたたみ・表示ON/OFF切替対応） -->
+        <div id="keeper-debug-section" class="keeper-debug-section">
+          <div class="smash-debug-header">
+            <span class="keeper-debug-title">キーパー総合検証デバッグ</span>
+            <button type="button" id="btn-toggle-keeper-debug" class="btn-collapse-toggle">表示中</button>
+          </div>
+          <div id="keeper-debug-menu-body" class="smash-debug-body">
+            <!-- 基礎性能・通常反射 -->
+            <div class="tuning-row">
+              <label for="input-paddle-width" class="tuning-label">バー横幅</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-paddle-width" class="tuning-input" value="96" min="40" max="220" step="4" />
+                <span class="input-unit">px</span>
+              </div>
+            </div>
+            <div class="tuning-row">
+              <label for="input-paddle-height" class="tuning-label">バー厚み</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-paddle-height" class="tuning-input" value="16" min="8" max="40" step="2" />
+                <span class="input-unit">px</span>
+              </div>
+            </div>
+            <div class="tuning-row">
+              <label for="input-keeper-move-speed" class="tuning-label">バー移動速度</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-keeper-move-speed" class="tuning-input" value="380" min="100" max="900" step="10" />
+                <span class="input-unit">px/s</span>
+              </div>
+            </div>
+            <div class="tuning-row">
+              <label for="input-keeper-normal-max-angle" class="tuning-label">通常反射最大角</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-keeper-normal-max-angle" class="tuning-input" value="60" min="10" max="80" step="5" />
+                <span class="input-unit">°</span>
+              </div>
+            </div>
+
+            <!-- 押し出し防御（パリィ） -->
+            <div class="tuning-row">
+              <label for="input-keeper-parry-window" class="tuning-label">押し出し受付時間</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-keeper-parry-window" class="tuning-input" value="0.22" min="0.05" max="1.0" step="0.02" />
+                <span class="input-unit">s</span>
+              </div>
+            </div>
+            <div class="tuning-row">
+              <label for="input-keeper-parry-cooldown" class="tuning-label">押し出しCD</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-keeper-parry-cooldown" class="tuning-input" value="0.55" min="0.1" max="2.5" step="0.05" />
+                <span class="input-unit">s</span>
+              </div>
+            </div>
+            <div class="tuning-row">
+              <label for="input-keeper-parry-reach" class="tuning-label">前方リーチ拡張</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-keeper-parry-reach" class="tuning-input" value="0" min="0" max="40" step="2" />
+                <span class="input-unit">px</span>
+              </div>
+            </div>
+            <div class="tuning-row">
+              <label for="input-keeper-parry-speed-mult" class="tuning-label">通常押し出し倍率</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-keeper-parry-speed-mult" class="tuning-input" value="1.22" min="1.0" max="2.5" step="0.05" />
+                <span class="input-unit">倍</span>
+              </div>
+            </div>
+            <div class="tuning-row">
+              <label for="input-keeper-parry-max-angle" class="tuning-label">押し出し最大角度</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-keeper-parry-max-angle" class="tuning-input" value="55" min="10" max="80" step="5" />
+                <span class="input-unit">°</span>
+              </div>
+            </div>
+
+            <!-- のけぞり・チャンスボール・ノックバック -->
+            <div class="tuning-row">
+              <label for="input-keeper-recoil-duration" class="tuning-label">のけぞり時間</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-keeper-recoil-duration" class="tuning-input" value="0.28" min="0.05" max="1.5" step="0.02" />
+                <span class="input-unit">s</span>
+              </div>
+            </div>
+            <div class="tuning-row">
+              <label for="input-keeper-recoil-offset" class="tuning-label">のけぞり移動量</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-keeper-recoil-offset" class="tuning-input" value="12" min="0" max="48" step="2" />
+                <span class="input-unit">px</span>
+              </div>
+            </div>
+            <div class="tuning-row">
+              <label for="input-chance-ball-speed" class="tuning-label">チャンス球速度</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-chance-ball-speed" class="tuning-input" value="200" min="80" max="600" step="10" />
+                <span class="input-unit">px/s</span>
+              </div>
+            </div>
+            <div class="tuning-row">
+              <label for="input-chance-ball-offset" class="tuning-label">チャンス落下オフセット</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-chance-ball-offset" class="tuning-input" value="0" min="-80" max="80" step="5" />
+                <span class="input-unit">px</span>
+              </div>
+            </div>
+            <div class="tuning-row">
+              <label for="input-keeper-knockback-duration" class="tuning-label">ノックバック時間</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-keeper-knockback-duration" class="tuning-input" value="0.55" min="0.1" max="2.5" step="0.05" />
+                <span class="input-unit">s</span>
+              </div>
+            </div>
+            <div class="tuning-row">
+              <label for="input-keeper-knockback-offset" class="tuning-label">ノックバック移動量</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-keeper-knockback-offset" class="tuning-input" value="24" min="0" max="60" step="2" />
+                <span class="input-unit">px</span>
+              </div>
+            </div>
+
+            <!-- CPUキーパー挙動 -->
+            <div class="tuning-row">
+              <label for="input-cpu-keeper-speed" class="tuning-label">CPUバー追従速度</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-cpu-keeper-speed" class="tuning-input" value="200" min="50" max="600" step="10" />
+                <span class="input-unit">px/s</span>
+              </div>
+            </div>
+            <div class="tuning-row">
+              <label for="input-cpu-keeper-parry-prob" class="tuning-label">CPU押し出し確率</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-cpu-keeper-parry-prob" class="tuning-input" value="55" min="0" max="100" step="5" />
+                <span class="input-unit">%</span>
+              </div>
+            </div>
+
+            <!-- リアルタイム状態モニター -->
+            <div class="smash-debug-monitor">
+              <div class="smash-monitor-row">
+                <span class="smash-monitor-key">味方状態:</span>
+                <span id="monitor-keeper-player-state" class="smash-monitor-val">待機</span>
+              </div>
+              <div class="smash-monitor-row">
+                <span class="smash-monitor-key">味方侵入:</span>
+                <span id="monitor-keeper-player-intrusion" class="smash-monitor-val">侵入されていない</span>
+              </div>
+              <div class="smash-monitor-row">
+                <span class="smash-monitor-key">相手状態:</span>
+                <span id="monitor-keeper-cpu-state" class="smash-monitor-val">待機</span>
+              </div>
+              <div class="smash-monitor-row">
+                <span class="smash-monitor-key">相手侵入:</span>
+                <span id="monitor-keeper-cpu-intrusion" class="smash-monitor-val">侵入されていない</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- アイテム出現・連動・CPU優先度（Step 1 土台） -->
+        <div class="tuning-section-title">アイテム出現・CPU優先度</div>
+
+        <!-- 時間ランダム出現間隔（秒） -->
+        <div class="tuning-row">
+          <label for="input-item-spawn-interval" class="tuning-label">ランダム出現間隔</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-item-spawn-interval" class="tuning-input" value="8" min="1" max="60"
+              step="0.5" />
+            <span class="input-unit">s</span>
+          </div>
+        </div>
+
+        <!-- ブロック破壊時のアイテム出現確率（%） -->
+        <div class="tuning-row">
+          <label for="input-block-item-chance" class="tuning-label">破壊時出現確率</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-block-item-chance" class="tuning-input" value="50" min="0" max="100"
+              step="5" />
+            <span class="input-unit">%</span>
+          </div>
+        </div>
+
+        <!-- ブロック破壊時のアイテム出現個数 -->
+        <div class="tuning-row">
+          <label for="input-block-item-count" class="tuning-label">破壊時出現個数</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-block-item-count" class="tuning-input" value="1" min="0" max="5" step="1" />
+            <span class="input-unit">個</span>
+          </div>
+        </div>
+
+        <!-- アイテム生存時間（秒） -->
+        <div class="tuning-row">
+          <label for="input-item-lifetime" class="tuning-label">アイテム生存時間</label>
+          <div class="input-unit-wrap">
+            <input type="number" id="input-item-lifetime" class="tuning-input" value="10" min="1" max="60" step="0.5" />
+            <span class="input-unit">s</span>
+          </div>
+        </div>
+
+        <!-- CPU行動優先度 -->
+        <div class="tuning-row">
+          <label for="select-cpu-action-priority" class="tuning-label">CPU行動優先度</label>
+          <div class="input-unit-wrap">
+            <select id="select-cpu-action-priority" class="tuning-select">
+              <option value="ball" selected>ボール優先</option>
+              <option value="item">アイテム優先</option>
+            </select>
+            <span id="badge-cpu-action-priority" class="status-badge disabled-badge">通常</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- リセットボタン -->
+      <div class="tuning-actions">
+        <button id="btn-reset-tuning" class="btn-reset" type="button">基準値にリセット</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 画面右下のアイテム簡易UI（初期非表示・Zキーで表示切替） -->
+  <div id="item-panel" class="item-panel dom-panel-hidden">
+    <div class="panel-header">
+      <span class="panel-title">アイテム</span>
+      <span class="panel-tag item-tag">ITEM</span>
+    </div>
+    <div class="panel-body">
+      <div class="item-status-row">
+        <span class="item-label">前衛所持:</span>
+        <span id="item-held-status" class="item-value">なし</span>
+      </div>
+      <div class="item-status-row">
+        <span class="item-label">キーパー所持:</span>
+        <span id="item-keeper-held-status" class="item-value">なし</span>
+      </div>
+      <div class="item-status-row">
+        <span class="item-label">発動中:</span>
+        <span id="item-buff-status" class="item-value">なし</span>
+      </div>
+      <div class="item-status-row">
+        <span class="item-label">チャージ:</span>
+        <span id="item-smash-charge" class="item-value">YOU 0% / CPU 0%</span>
+      </div>
+      <div class="item-status-row">
+        <span class="item-label">現在ボール数:</span>
+        <span id="item-ball-count" class="item-value">1 / 1</span>
+      </div>
+      <div class="item-status-row">
+        <span class="item-label">操作:</span>
+        <span class="item-help">[SPACE] 前衛 / [↓] キーパー / [G] 出現</span>
+      </div>
+      <div id="item-feedback-msg" class="item-feedback" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- 画面右上の専用操作案内ウィンドウ（初期非表示・Zキーで表示切替） -->
+  <div id="controls-panel" class="controls-panel dom-panel-hidden">
+    <div class="panel-header">
+      <span class="panel-title">操作案内</span>
+      <span class="panel-tag">GUIDE</span>
+    </div>
+    <div class="panel-body">
+      <div class="control-group">
+        <div class="control-row">
+          <span class="key-badge">W A S D</span>
+          <span class="key-label">アタッカー（前衛）移動</span>
+        </div>
+        <div class="control-row highlight-row">
+          <span class="key-badge primary-badge">T / 左クリック</span>
+          <span class="key-label">前衛 打つ（跳ね返す）</span>
+        </div>
+        <div class="control-row">
+          <span class="key-badge">SPACE</span>
+          <span class="key-label">アタッカー アイテム発動</span>
+        </div>
+        <div class="control-row">
+          <span class="key-badge">↑ / ↓</span>
+          <span class="key-label">キーパー（バー）上下移動</span>
+        </div>
+        <div class="control-row highlight-row">
+          <span class="key-badge primary-badge">→</span>
+          <span class="key-label">キーパー 押し出し防御</span>
+        </div>
+        <div class="control-row">
+          <span class="key-badge">←</span>
+          <span class="key-label">キーパー アイテム発動</span>
+        </div>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="control-group debug-group">
+        <div class="group-title">デバッグ機能</div>
+        <div class="control-row">
+          <span class="key-badge debug-badge">Z</span>
+          <span class="key-label">DOMパネル 表示 / 非表示</span>
+        </div>
+        <div class="control-row">
+          <span class="key-badge debug-badge">G</span>
+          <span class="key-label">アイテム テスト出現</span>
+        </div>
+        <div class="control-row">
+          <span class="key-badge debug-badge">Q</span>
+          <span class="key-label">CPUバー 停止 / 再開</span>
+        </div>
+        <div class="control-row">
+          <span class="key-badge debug-badge">E</span>
+          <span class="key-label">CPUブロック 全消去</span>
+        </div>
+        <div class="control-row">
+          <span class="key-badge debug-badge">R</span>
+          <span class="key-label">自陣ブロック 全消去</span>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- ゲーム終了（勝敗決着）モーダル -->
-    <div id="game-over-modal" class="game-modal" style="display: none;">
-      <div class="modal-card end-card">
-        <div class="end-header">
-          <div id="end-status-text" class="end-status">勝ち</div>
-          <div id="end-score-text" class="end-score">CPU 0 : 1 YOU</div>
-        </div>
-        <div class="end-actions">
-          <button type="button" id="btn-to-title" class="btn-end-action btn-secondary">タイトル</button>
-          <button type="button" id="btn-retry" class="btn-end-action btn-primary">リトライ</button>
-        </div>
-      </div>
-    </div>
+</body>
 
-    <!-- 画面右上の確認・調整パネル -->
-    <div id="tuning-panel" class="tuning-panel">
-      <div class="panel-header">
-        <span class="panel-title">パラメータ調整</span>
-        <span class="panel-tag tuning-tag">TUNING</span>
-      </div>
-      <div class="panel-body">
-        <!-- リアルタイム速度モニター -->
-        <div class="monitor-card">
-          <div class="monitor-label">現在ボール速度</div>
-          <div class="monitor-value-row">
-            <span id="monitor-ball-speed" class="monitor-value">280</span>
-            <span class="monitor-unit">px/s</span>
-          </div>
-        </div>
-
-        <!-- 調整パラメータ群 -->
-        <div class="tuning-group">
-          <!-- 最低速度（下限） -->
-          <div class="tuning-row">
-            <label for="input-min-speed" class="tuning-label">最低速度 (下限)</label>
-            <div class="input-unit-wrap">
-              <input type="number" id="input-min-speed" class="tuning-input" value="196" min="50" max="800" step="10" />
-              <span class="input-unit">px/s</span>
-            </div>
-          </div>
-
-          <!-- 最高速度（上限）および有効/無効 -->
-          <div class="tuning-row">
-            <label for="input-max-speed" class="tuning-label">最高速度 (上限)</label>
-            <div class="input-unit-wrap">
-              <input type="number" id="input-max-speed" class="tuning-input" value="540" min="200" max="1500" step="20" />
-              <span class="input-unit">px/s</span>
-            </div>
-          </div>
-          <div class="tuning-row toggle-row">
-            <span class="tuning-sublabel">上限制限 有効化</span>
-            <label class="toggle-switch">
-              <input type="checkbox" id="check-enable-max-speed" />
-              <span class="toggle-slider"></span>
-            </label>
-            <span id="badge-max-speed-status" class="status-badge disabled-badge">無効</span>
-          </div>
-
-          <!-- ボール初速 -->
-          <div class="tuning-row">
-            <label for="input-initial-speed" class="tuning-label">ボール初速</label>
-            <div class="input-unit-wrap">
-              <input type="number" id="input-initial-speed" class="tuning-input" value="280" min="100" max="800" step="10" />
-              <span class="input-unit">px/s</span>
-            </div>
-          </div>
-
-          <!-- ボール半径 -->
-          <div class="tuning-row">
-            <label for="input-ball-radius" class="tuning-label">ボール半径</label>
-            <div class="input-unit-wrap">
-              <input type="number" id="input-ball-radius" class="tuning-input" value="12" min="4" max="40" step="1" />
-              <span class="input-unit">px</span>
-            </div>
-          </div>
-
-          <!-- 前衛移動速度 -->
-          <div class="tuning-row">
-            <label for="input-vanguard-speed" class="tuning-label">前衛移動速度</label>
-            <div class="input-unit-wrap">
-              <input type="number" id="input-vanguard-speed" class="tuning-input" value="360" min="50" max="1000" step="10" />
-              <span class="input-unit">px/s</span>
-            </div>
-          </div>
-
-          <!-- 打撃判定範囲 (hitRadius) -->
-          <div class="tuning-row">
-            <label for="input-hit-radius" class="tuning-label">打撃判定範囲</label>
-            <div class="input-unit-wrap">
-              <input type="number" id="input-hit-radius" class="tuning-input" value="54" min="15" max="150" step="2" />
-              <span class="input-unit">px</span>
-            </div>
-          </div>
-
-          <!-- 打撃加速量 -->
-          <div class="tuning-row">
-            <label for="input-hit-accel" class="tuning-label">打撃時加速量</label>
-            <div class="input-unit-wrap">
-              <input type="number" id="input-hit-accel" class="tuning-input" value="40" min="0" max="150" step="5" />
-              <span class="input-unit">px/s</span>
-            </div>
-          </div>
-
-          <!-- 前衛スタン時間 -->
-          <div class="tuning-row">
-            <label for="input-stun-duration" class="tuning-label">前衛スタン時間</label>
-            <div class="input-unit-wrap">
-              <input type="number" id="input-stun-duration" class="tuning-input" value="0.4" min="0.05" max="3.0" step="0.05" />
-              <span class="input-unit">s</span>
-            </div>
-          </div>
-
-          <!-- 被弾時の減速割合 -->
-          <div class="tuning-row">
-            <label for="input-slowdown-rate" class="tuning-label">被弾減速割合</label>
-            <div class="input-unit-wrap">
-              <input type="number" id="input-slowdown-rate" class="tuning-input" value="0.7" min="0.1" max="1.0" step="0.05" />
-              <span class="input-unit">倍</span>
-            </div>
-          </div>
-
-          <!-- 味方前衛 CPU化 -->
-          <div class="tuning-row toggle-row">
-            <span class="tuning-sublabel">味方前衛 CPU化</span>
-            <label class="toggle-switch">
-              <input type="checkbox" id="check-player-vanguard-cpu" />
-              <span class="toggle-slider"></span>
-            </label>
-            <span id="badge-player-vanguard-cpu" class="status-badge disabled-badge">OFF</span>
-          </div>
-
-          <!-- 味方バー CPU化 -->
-          <div class="tuning-row toggle-row">
-            <span class="tuning-sublabel">味方バー CPU化</span>
-            <label class="toggle-switch">
-              <input type="checkbox" id="check-player-bar-cpu" checked />
-              <span class="toggle-slider"></span>
-            </label>
-            <span id="badge-player-bar-cpu" class="status-badge enabled-badge">ON</span>
-          </div>
-        </div>
-
-        <!-- リセットボタン -->
-        <div class="tuning-actions">
-          <button id="btn-reset-tuning" class="btn-reset" type="button">基準値にリセット</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 画面右下の専用操作案内ウィンドウ -->
-    <div id="controls-panel" class="controls-panel">
-      <div class="panel-header">
-        <span class="panel-title">操作案内</span>
-        <span class="panel-tag">GUIDE</span>
-      </div>
-      <div class="panel-body">
-        <div class="control-group">
-          <div class="control-row">
-            <span class="key-badge">↑ ↓ ← →</span>
-            <span class="key-label">前衛 移動</span>
-          </div>
-          <div class="control-row highlight-row">
-            <span class="key-badge primary-badge">T / 左クリック</span>
-            <span class="key-label">前衛 打つ（跳ね返す）</span>
-          </div>
-          <div class="control-row">
-            <span class="key-badge">A / D</span>
-            <span class="key-label">バー 移動</span>
-          </div>
-          <div class="control-row">
-            <span class="key-badge">SPACE</span>
-            <span class="key-label">リスタート</span>
-          </div>
-        </div>
-        <div class="panel-divider"></div>
-        <div class="control-group debug-group">
-          <div class="group-title">デバッグ機能</div>
-          <div class="control-row">
-            <span class="key-badge debug-badge">Q</span>
-            <span class="key-label">CPUバー 停止 / 再開</span>
-          </div>
-          <div class="control-row">
-            <span class="key-badge debug-badge">E</span>
-            <span class="key-label">CPUブロック 全消去</span>
-          </div>
-          <div class="control-row">
-            <span class="key-badge debug-badge">R</span>
-            <span class="key-label">自陣ブロック 全消去</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </body>
 </html>

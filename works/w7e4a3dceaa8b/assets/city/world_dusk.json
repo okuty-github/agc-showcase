@@ -1,0 +1,24 @@
+{
+  "_about": "プリセット: 夕暮れ。world.json を土台に、空・フォグ・陰影だけ変える。使うときは loadCityAssets('/assets/city/', 'world_dusk.json')",
+  "base": "world.json",
+
+  "atmosphere": {
+    "horizon": "#3c4468",
+    "fogDensity": 0.0017,
+    "glow": "#b8665a",
+    "zenith": "#1c3466",
+    "sunset": { "color": "#ffa050", "strength": 1.0, "azimuth": 53 },
+    "skyline": "#8a90b0",
+    "moon": { "visible": true, "azimuth": 233, "elevation": 22, "size": 120, "color": "#c8d0e8" },
+    "outerGround": "#262a40",
+    "signBrightness": 0.85,
+    "billboardBrightness": 0.9
+  },
+
+  "lighting": {
+    "faceShade": { "east": 1.05, "west": 0.62, "south": 0.92, "north": 0.7 },
+    "baseShade": 0.55,
+    "wallTint": { "hueMin": 210, "hueMax": 260, "saturation": 0.22, "whiten": 0.55, "brightnessMin": 0.9, "brightnessMax": 1.2 },
+    "neonBrightness": 0.8
+  }
+}
